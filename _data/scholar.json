@@ -14,10 +14,10 @@
       "citations": 1,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:dhFuZR0502QC",
       "preprint": false,
-      "date": "2026",
       "crossref": true,
       "doi": "10.1109/tgrs.2026.3735430",
       "journal": "IEEE Transactions on Geoscience and Remote Sensing",
+      "date": "2026",
       "url": "https://doi.org/10.1109/tgrs.2026.3735430",
       "topic": "ai"
     },
@@ -68,10 +68,10 @@
       "citations": 22,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:4TOpqqG69KYC",
       "preprint": false,
-      "date": "2026.04",
       "crossref": true,
       "doi": "10.1029/2025gl118505",
       "journal": "Geophysical Research Letters",
+      "date": "2026.04",
       "url": "https://doi.org/10.1029/2025gl118505",
       "topic": "monitoring"
     },
@@ -83,12 +83,13 @@
       "citations": 7,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:M3ejUd6NZC8C",
       "preprint": false,
-      "date": "2026.04",
       "crossref": true,
       "doi": "10.5194/essd-18-2769-2026",
       "journal": "Earth System Science Data",
+      "date": "2026.04",
       "url": "https://doi.org/10.5194/essd-18-2769-2026",
-      "topic": "inversion"
+      "topic": "inversion",
+      "code": "https://github.com/liufeng2317/OpenSWI"
     },
     {
       "title": "A Multi-physics Alternating Coupled Inversion Using Gravity and Full Waveform Data in Salt Dome",
@@ -137,10 +138,10 @@
       "citations": 0,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:Zph67rFs4hoC",
       "preprint": false,
-      "date": "2026",
       "crossref": true,
       "doi": "10.1109/tgrs.2026.3665936",
       "journal": "IEEE Transactions on Geoscience and Remote Sensing",
+      "date": "2026",
       "url": "https://doi.org/10.1109/tgrs.2026.3665936",
       "topic": "inversion"
     },
@@ -152,8 +153,8 @@
       "citations": 7,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:9ZlFYXVOiuMC",
       "preprint": false,
-      "date": "2026",
       "crossref": true,
+      "date": "2026",
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:9ZlFYXVOiuMC",
       "topic": "ai"
     },
@@ -178,10 +179,10 @@
       "citations": 10,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:roLk4NBRz8UC",
       "preprint": false,
-      "date": "2026.04",
       "crossref": true,
       "doi": "10.1016/j.petsci.2025.12.027",
       "journal": "Petroleum Science",
+      "date": "2026.04",
       "url": "https://doi.org/10.1016/j.petsci.2025.12.027",
       "topic": "inversion"
     },
@@ -219,12 +220,13 @@
       "citations": 14,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:5nxA0vEk-isC",
       "preprint": false,
-      "date": "2025.09",
       "crossref": true,
       "doi": "10.1029/2025jh000648",
       "journal": "Journal of Geophysical Research: Machine Learning and Computation",
-      "url": "https://doi.org/10.1029/2025jh000648",
-      "topic": "inversion"
+      "date": "2025.09",
+      "url": "https://doi.org/10.1029/2025JH000648",
+      "topic": "inversion",
+      "code": "https://github.com/liufeng2317/DispFormer"
     },
     {
       "title": "OmniEarth-Bench: Towards Holistic Evaluation of Earth's Six Spheres and Cross-Spheres Interactions with Multimodal Observational Earth Data",
@@ -247,10 +249,10 @@
       "citations": 3,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:ufrVoPGSRksC",
       "preprint": false,
-      "date": "2025.01",
       "crossref": true,
       "doi": "10.1785/0120240066",
       "journal": "Bulletin of the Seismological Society of America",
+      "date": "2025.01",
       "url": "https://doi.org/10.1785/0120240066",
       "topic": "monitoring"
     },
@@ -262,10 +264,10 @@
       "citations": 44,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:eQOLeE2rZwMC",
       "preprint": false,
-      "date": "2025.03",
       "crossref": true,
       "doi": "10.1029/2024jh000542",
       "journal": "Journal of Geophysical Research: Machine Learning and Computation",
+      "date": "2025.03",
       "url": "https://doi.org/10.1029/2024JH000542",
       "topic": "inversion",
       "code": "https://github.com/liufeng2317/ADFWI"
@@ -291,10 +293,10 @@
       "citations": 29,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:UeHWp8X0CEIC",
       "preprint": false,
-      "date": "2024.04",
       "crossref": true,
       "doi": "10.1093/gji/ggae155",
       "journal": "Geophysical Journal International",
+      "date": "2024.04",
       "url": "https://doi.org/10.1093/gji/ggae155",
       "topic": "inversion",
       "code": "https://github.com/liufeng2317/ADsurf"
@@ -307,8 +309,8 @@
       "citations": 1,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:qjMakFHDy7sC",
       "preprint": false,
-      "date": "2023",
       "crossref": true,
+      "date": "2023",
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:qjMakFHDy7sC",
       "topic": "monitoring"
     },
@@ -320,10 +322,10 @@
       "citations": 32,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:2osOgNQ5qMEC",
       "preprint": false,
-      "date": "2022.04",
       "crossref": true,
       "doi": "10.1016/j.eqrea.2021.100033",
       "journal": "Earthquake Research Advances",
+      "date": "2022.04",
       "url": "https://doi.org/10.1016/j.eqrea.2021.100033",
       "topic": "monitoring"
     }

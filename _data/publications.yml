@@ -8,6 +8,22 @@
 #   featured: true + cover:  also show it as a large card with its figure
 #   topic: inversion | monitoring | ai
 #   "Liu, F." in `authors` is highlighted automatically.
+- title: "OpenSWI: A Massive-Scale Benchmark Dataset for Surface Wave Dispersion Curve Inversion"
+  authors: Liu, F., Zhao, S., Gu, X., Ling, F., Zhuang, P., Li, Y., Su, R., Fang, L., Zhou, L., Huang, J., & Bai, L.
+  year: 2026
+  venue: Earth System Science Data
+  venue_short: ESSD
+  url: https://doi.org/10.5194/essd-18-2769-2026
+  code: https://github.com/liufeng2317/OpenSWI
+  repo: liufeng2317/OpenSWI
+  topic: inversion
+  featured: true
+  cover: images/papers/openswi.png
+  highlights:
+    - "**OpenSWI-shallow** — 1D Vs profiles to ~3 km derived from OpenFWI velocity models, paired with phase and group dispersion curves."
+    - "**OpenSWI-deep** — profiles to ~300 km from global and regional 3D models."
+    - "**OpenSWI-real** — AI-ready observations from Long Beach and the China Seismological Reference Model."
+
 - title: Self-Reinforced Deep Priors for Reparameterized Full Waveform Inversion
   authors: Zou, G., Li, J., Liu, F., Zheng, X., Xie, J., & Chen, G.
   year: 2025
@@ -16,6 +32,22 @@
   preprint: true
   url: https://doi.org/10.48550/ARXIV.2512.08284
   topic: inversion
+
+- title: "DispFormer: A Pretrained Transformer Incorporating Physical Constraints for Dispersion Curve Inversion"
+  authors: Liu, F., Deng, B., Su, R., Bai, L., & Ouyang, W.
+  year: 2025
+  venue: "Journal of Geophysical Research: Machine Learning and Computation"
+  venue_short: JGR M&C
+  url: https://doi.org/10.1029/2025JH000648
+  code: https://github.com/liufeng2317/DispFormer
+  repo: liufeng2317/DispFormer
+  topic: inversion
+  featured: true
+  cover: images/papers/dispformer.png
+  highlights:
+    - "**Any-length input** — inverts dispersion data of arbitrary length and period range."
+    - "**Physics-constrained** — physical constraints built into a transformer."
+    - "**Pretrain, then transfer** — pretrained on synthetic data and applied zero-shot or fine-tuned few-shot on real data."
 
 - title: Automatic Differentiation-Based Full Waveform Inversion With Flexible Workflows
   authors: Liu, F., Li, H., Zou, G., & Li, J.
