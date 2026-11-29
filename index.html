@@ -115,8 +115,11 @@ redirect_from:
           </div>
           <aside class="news">
             <h3 class="label">Latest news</h3>
+            {%- assign news = site.data.news %}
+            {%- if site.data.scholar.news %}{% if news %}{% assign news = news | concat: site.data.scholar.news %}{% else %}{% assign news = site.data.scholar.news %}{% endif %}{% endif %}
+            {%- assign news = news | sort: 'date' | reverse %}
             <ol>
-              {%- for n in site.data.news %}
+              {%- for n in news limit: 5 %}
               <li><time>{{ n.date }}</time><p>{{ n.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p></li>
               {%- endfor %}
             </ol>

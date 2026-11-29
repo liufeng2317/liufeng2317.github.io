@@ -1,5 +1,6 @@
-# Newest first. Markdown allowed in `text`.
-- date: 2025.03
-  text: "[Automatic Differentiation-Based Full Waveform Inversion With Flexible Workflows](https://doi.org/10.1029/2024JH000542) was published in *JGR: Machine Learning and Computation*."
-- date: 2024.04
-  text: "[Multimodal Surface Wave Inversion with Automatic Differentiation](https://doi.org/10.1093/gji/ggae155) was published in *Geophysical Journal International*."
+# Hand-written news (awards, talks, visits, ...). Paper news is generated
+# automatically from Google Scholar (_data/scholar.json) and merged in by date;
+# the newest 5 items are shown.
+# Quote the date and use "YYYY.MM" so items sort correctly. Markdown allowed in `text`.
+- date: "2026.08"
+  text: "Started a visit to the Department of Earth and Planetary Sciences at **Harvard University** as a visiting Ph.D. student."

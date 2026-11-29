@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Sync the publication list from Google Scholar into _data/scholar.json.
 
+Publication dates and DOIs come from arXiv IDs and Crossref; the newest papers
+also become the auto-generated "Latest news" items.
+
 Settings live under `scholar:` in _config.yml. Entries in _data/publications.yml
 with a matching title enrich the synced data (DOI link, code, topic).
 
@@ -14,6 +17,7 @@ import json
 import re
 import sys
 import time
+import urllib.parse
 import urllib.request
 from datetime import date
 from http.cookiejar import CookieJar
@@ -26,6 +30,7 @@ OUT = ROOT / "_data" / "scholar.json"
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
 PAGE = 100
+CROSSREF = "https://api.crossref.org/works?"
 
 
 def warn(msg):
@@ -82,6 +87,60 @@ def parse_stats(page):
     return None
 
 
+def add_crossref(p, cached):
+    """Fill doi/journal/date for a published paper from Crossref (cached between runs)."""
+    if cached and cached.get("crossref") and not cached.get("preprint"):
+        for field in ("crossref", "doi", "journal", "date"):
+            if field in cached:
+                p[field] = cached[field]
+        return
+    p["date"] = str(p["year"]) if p["year"] else None
+    try:
+        query = urllib.parse.urlencode({
+            "query.bibliographic": p["title"], "rows": 5,
+            "select": "DOI,title,container-title,type,published-online,published-print,issued",
+        })
+        req = urllib.request.Request(CROSSREF + query, headers={"User-Agent": "liufeng2317.github.io scholar-sync"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            items = json.load(r)["message"]["items"]
+        time.sleep(1)
+    except Exception as e:
+        print(f"Crossref lookup failed for {p['title'][:50]!r}: {e}")
+        return
+    p["crossref"] = True
+    hits = [it for it in items if norm((it.get("title") or [""])[0]) == norm(p["title"])]
+    if not hits:
+        return
+
+    def parts(it):
+        return (it.get("published-online") or it.get("published-print") or it.get("issued") or {}).get("date-parts", [[None]])[0]
+
+    # Prefer the journal version from the year Scholar reports over preprints/discussion papers.
+    hits.sort(key=lambda it: (parts(it)[0] != p["year"], it.get("type") != "journal-article"))
+    hit = hits[0]
+    dp = [x for x in parts(hit) if x]
+    p["doi"] = hit["DOI"]
+    p["journal"] = (hit.get("container-title") or [""])[0] or None
+    if dp:
+        p["date"] = ".".join([str(dp[0])] + [str(x).zfill(2) for x in dp[1:2]])
+
+
+def make_news(pubs, limit=10):
+    items = []
+    for p in pubs:
+        if not p.get("date"):
+            continue
+        link = "[" + p["title"].replace("[", "(").replace("]", ")") + "](" + p["url"] + ")"
+        if p["preprint"]:
+            text = f"{link} was released on arXiv."
+        else:
+            venue = p.get("journal") or re.sub(r"\s+\d.*$", "", p["venue"]) or "a journal"
+            text = f"{link} was published in *{venue}*."
+        items.append({"date": p["date"], "text": text})
+    items.sort(key=lambda n: n["date"], reverse=True)
+    return items[:limit]
+
+
 def main():
     config = yaml.safe_load((ROOT / "_config.yml").read_text(encoding="utf-8"))["scholar"]
     user = config["user"]
@@ -116,6 +175,7 @@ def main():
         warn(f"Only {len(pubs)} publications parsed (previously {len(old['publications'])}); keeping existing data.")
         return 0
 
+    cache = {norm(p["title"]): p for p in old.get("publications", [])}
     out = []
     for p in pubs:
         key = norm(p["title"])
@@ -124,9 +184,14 @@ def main():
         # Long author lists are truncated by Scholar; make sure the owner is shown.
         if me and not any(m in p["authors"] for m in me) and p["authors"].endswith("..."):
             p["authors"] = p["authors"][:-3].rstrip(", ") + ", ..., " + me[0]
-        arxiv = re.search(r"arxiv[^\d]*(\d{4}\.\d{4,5})", p["venue"], re.I)
+        arxiv = re.search(r"arxiv[^\d]*(\d{2})(\d{2})\.\d{4,5}", p["venue"], re.I)
         p["preprint"] = bool(arxiv) or "preprint" in p["venue"].lower()
-        p["url"] = f"https://arxiv.org/abs/{arxiv.group(1)}" if arxiv else p["scholar_url"]
+        if arxiv:
+            p["url"] = "https://arxiv.org/abs/" + re.search(r"\d{4}\.\d{4,5}", p["venue"]).group(0)
+            p["journal"], p["date"] = "arXiv", f"20{arxiv.group(1)}.{arxiv.group(2)}"
+        else:
+            add_crossref(p, cache.get(key))
+            p["url"] = f"https://doi.org/{p['doi']}" if p.get("doi") else p["scholar_url"]
         haystack = (p["title"] + " " + p["venue"]).lower()
         p["topic"] = next((t for t, words in topics.items() if any(w in haystack for w in words)), default_topic)
         m = manual.get(key)
@@ -140,6 +205,7 @@ def main():
         "profile": f"https://scholar.google.com/citations?user={user}",
         "stats": stats,
         "publications": out,
+        "news": make_news(out),
     }
     if {k: old.get(k) for k in data} == data:
         print(f"No changes ({len(out)} publications).")

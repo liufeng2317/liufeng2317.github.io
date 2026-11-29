@@ -14,7 +14,11 @@
       "citations": 1,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:dhFuZR0502QC",
       "preprint": false,
-      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:dhFuZR0502QC",
+      "date": "2026",
+      "crossref": true,
+      "doi": "10.1109/tgrs.2026.3735430",
+      "journal": "IEEE Transactions on Geoscience and Remote Sensing",
+      "url": "https://doi.org/10.1109/tgrs.2026.3735430",
       "topic": "ai"
     },
     {
@@ -26,6 +30,8 @@
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:4DMP91E08xMC",
       "preprint": true,
       "url": "https://arxiv.org/abs/2608.04872",
+      "journal": "arXiv",
+      "date": "2026.08",
       "topic": "ai"
     },
     {
@@ -37,6 +43,8 @@
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:aqlVkmm33-oC",
       "preprint": true,
       "url": "https://arxiv.org/abs/2607.27845",
+      "journal": "arXiv",
+      "date": "2026.07",
       "topic": "ai"
     },
     {
@@ -48,6 +56,8 @@
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:qxL8FJ1GzNcC",
       "preprint": true,
       "url": "https://arxiv.org/abs/2605.12542",
+      "journal": "arXiv",
+      "date": "2026.05",
       "topic": "ai"
     },
     {
@@ -58,7 +68,11 @@
       "citations": 22,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:4TOpqqG69KYC",
       "preprint": false,
-      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:4TOpqqG69KYC",
+      "date": "2026.04",
+      "crossref": true,
+      "doi": "10.1029/2025gl118505",
+      "journal": "Geophysical Research Letters",
+      "url": "https://doi.org/10.1029/2025gl118505",
       "topic": "monitoring"
     },
     {
@@ -69,7 +83,11 @@
       "citations": 7,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:M3ejUd6NZC8C",
       "preprint": false,
-      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:M3ejUd6NZC8C",
+      "date": "2026.04",
+      "crossref": true,
+      "doi": "10.5194/essd-18-2769-2026",
+      "journal": "Earth System Science Data",
+      "url": "https://doi.org/10.5194/essd-18-2769-2026",
       "topic": "inversion"
     },
     {
@@ -81,6 +99,8 @@
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:_kc_bZDykSQC",
       "preprint": true,
       "url": "https://arxiv.org/abs/2603.26191",
+      "journal": "arXiv",
+      "date": "2026.03",
       "topic": "inversion"
     },
     {
@@ -92,6 +112,8 @@
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:YOwf2qJgpHMC",
       "preprint": true,
       "url": "https://arxiv.org/abs/2603.22148",
+      "journal": "arXiv",
+      "date": "2026.03",
       "topic": "ai"
     },
     {
@@ -103,6 +125,8 @@
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:ULOm3_A8WrAC",
       "preprint": true,
       "url": "https://arxiv.org/abs/2603.21152",
+      "journal": "arXiv",
+      "date": "2026.03",
       "topic": "monitoring"
     },
     {
@@ -113,7 +137,11 @@
       "citations": 0,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:Zph67rFs4hoC",
       "preprint": false,
-      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:Zph67rFs4hoC",
+      "date": "2026",
+      "crossref": true,
+      "doi": "10.1109/tgrs.2026.3665936",
+      "journal": "IEEE Transactions on Geoscience and Remote Sensing",
+      "url": "https://doi.org/10.1109/tgrs.2026.3665936",
       "topic": "inversion"
     },
     {
@@ -124,6 +152,8 @@
       "citations": 7,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:9ZlFYXVOiuMC",
       "preprint": false,
+      "date": "2026",
+      "crossref": true,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:9ZlFYXVOiuMC",
       "topic": "ai"
     },
@@ -136,6 +166,8 @@
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:kNdYIx-mwKoC",
       "preprint": true,
       "url": "https://arxiv.org/abs/2512.24189",
+      "journal": "arXiv",
+      "date": "2025.12",
       "topic": "ai"
     },
     {
@@ -146,7 +178,11 @@
       "citations": 10,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:roLk4NBRz8UC",
       "preprint": false,
-      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:roLk4NBRz8UC",
+      "date": "2026.04",
+      "crossref": true,
+      "doi": "10.1016/j.petsci.2025.12.027",
+      "journal": "Petroleum Science",
+      "url": "https://doi.org/10.1016/j.petsci.2025.12.027",
       "topic": "inversion"
     },
     {
@@ -158,6 +194,8 @@
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:3fE2CSJIrl8C",
       "preprint": true,
       "url": "https://arxiv.org/abs/2512.16969",
+      "journal": "arXiv",
+      "date": "2025.12",
       "topic": "ai"
     },
     {
@@ -169,6 +207,8 @@
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:MXK_kJrjxJIC",
       "preprint": true,
       "url": "https://doi.org/10.48550/ARXIV.2512.08284",
+      "journal": "arXiv",
+      "date": "2025.12",
       "topic": "inversion"
     },
     {
@@ -179,7 +219,11 @@
       "citations": 14,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:5nxA0vEk-isC",
       "preprint": false,
-      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:5nxA0vEk-isC",
+      "date": "2025.09",
+      "crossref": true,
+      "doi": "10.1029/2025jh000648",
+      "journal": "Journal of Geophysical Research: Machine Learning and Computation",
+      "url": "https://doi.org/10.1029/2025jh000648",
       "topic": "inversion"
     },
     {
@@ -191,6 +235,8 @@
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:hqOjcs7Dif8C",
       "preprint": true,
       "url": "https://arxiv.org/abs/2505.23522",
+      "journal": "arXiv",
+      "date": "2025.05",
       "topic": "ai"
     },
     {
@@ -201,6 +247,10 @@
       "citations": 3,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:ufrVoPGSRksC",
       "preprint": false,
+      "date": "2025.01",
+      "crossref": true,
+      "doi": "10.1785/0120240066",
+      "journal": "Bulletin of the Seismological Society of America",
       "url": "https://doi.org/10.1785/0120240066",
       "topic": "monitoring"
     },
@@ -212,6 +262,10 @@
       "citations": 44,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:eQOLeE2rZwMC",
       "preprint": false,
+      "date": "2025.03",
+      "crossref": true,
+      "doi": "10.1029/2024jh000542",
+      "journal": "Journal of Geophysical Research: Machine Learning and Computation",
       "url": "https://doi.org/10.1029/2024JH000542",
       "topic": "inversion",
       "code": "https://github.com/liufeng2317/ADFWI"
@@ -225,6 +279,8 @@
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:IjCSPb-OGe4C",
       "preprint": true,
       "url": "https://arxiv.org/abs/2408.06629",
+      "journal": "arXiv",
+      "date": "2024.08",
       "topic": "monitoring"
     },
     {
@@ -235,6 +291,10 @@
       "citations": 29,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:UeHWp8X0CEIC",
       "preprint": false,
+      "date": "2024.04",
+      "crossref": true,
+      "doi": "10.1093/gji/ggae155",
+      "journal": "Geophysical Journal International",
       "url": "https://doi.org/10.1093/gji/ggae155",
       "topic": "inversion",
       "code": "https://github.com/liufeng2317/ADsurf"
@@ -247,6 +307,8 @@
       "citations": 1,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:qjMakFHDy7sC",
       "preprint": false,
+      "date": "2023",
+      "crossref": true,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:qjMakFHDy7sC",
       "topic": "monitoring"
     },
@@ -258,8 +320,54 @@
       "citations": 32,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:2osOgNQ5qMEC",
       "preprint": false,
+      "date": "2022.04",
+      "crossref": true,
+      "doi": "10.1016/j.eqrea.2021.100033",
+      "journal": "Earthquake Research Advances",
       "url": "https://doi.org/10.1016/j.eqrea.2021.100033",
       "topic": "monitoring"
+    }
+  ],
+  "news": [
+    {
+      "date": "2026.08",
+      "text": "[A-sr: Self-evolving agentic llms for symbolic regression via hierarchical coordination](https://arxiv.org/abs/2608.04872) was released on arXiv."
+    },
+    {
+      "date": "2026.07",
+      "text": "[AutoSupervision: Closing the feedback loop in scientific workflows with grounded revision verification](https://arxiv.org/abs/2607.27845) was released on arXiv."
+    },
+    {
+      "date": "2026.05",
+      "text": "[Earth Science Foundation Models: From Perception to Reasoning and Discovery](https://arxiv.org/abs/2605.12542) was released on arXiv."
+    },
+    {
+      "date": "2026.04",
+      "text": "[SeisMoLLM: Advancing seismic monitoring via cross‐modal transfer with pretrained large language model](https://doi.org/10.1029/2025gl118505) was published in *Geophysical Research Letters*."
+    },
+    {
+      "date": "2026.04",
+      "text": "[OpenSWI: a massive-scale benchmark dataset for surface wave dispersion curve inversion](https://doi.org/10.5194/essd-18-2769-2026) was published in *Earth System Science Data*."
+    },
+    {
+      "date": "2026.04",
+      "text": "[Deep reparameterization for full waveform inversion: Architecture benchmarking, robust inversion, and multiphysics extension](https://doi.org/10.1016/j.petsci.2025.12.027) was published in *Petroleum Science*."
+    },
+    {
+      "date": "2026.03",
+      "text": "[A Multi-physics Alternating Coupled Inversion Using Gravity and Full Waveform Data in Salt Dome](https://arxiv.org/abs/2603.26191) was released on arXiv."
+    },
+    {
+      "date": "2026.03",
+      "text": "[Openearth-agent: From tool calling to tool creation for open-environment earth observation](https://arxiv.org/abs/2603.22148) was released on arXiv."
+    },
+    {
+      "date": "2026.03",
+      "text": "[Trace: A multi-agent system for autonomous physical reasoning for seismology](https://arxiv.org/abs/2603.21152) was released on arXiv."
+    },
+    {
+      "date": "2026",
+      "text": "[Spatial-Temporal-Spectral Unified Modeling for Remote Sensing Dense Prediction](https://doi.org/10.1109/tgrs.2026.3735430) was published in *IEEE Transactions on Geoscience and Remote Sensing*."
     }
   ],
   "updated": "2026-11-30"

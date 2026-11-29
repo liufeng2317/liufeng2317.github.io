@@ -11,7 +11,7 @@ The homepage is a single Jekyll page (`index.html`) built by GitHub Pages. All t
 | File | What it holds |
 | --- | --- |
 | `_data/profile.yml` | Name, tagline, bio paragraphs, research interests, profile links |
-| `_data/news.yml` | News items (newest first) |
+| `_data/news.yml` | Hand-written news (awards, talks…); paper news is generated from Scholar and merged in by date |
 | `_data/scholar.json` | **Generated** — publication list synced from Google Scholar (do not edit) |
 | `_data/publications.yml` | Hand-curated papers: featured cards, plus DOI/code/topic overrides for the synced list |
 | `_data/projects.yml` | Open-source repositories (star counts load live from GitHub) |
@@ -21,7 +21,7 @@ Styles are in `assets/css/site.css`, the interactive seismogram and other behavi
 
 ### Google Scholar sync
 
-`scripts/sync_scholar.py` fetches the Scholar profile and writes `_data/scholar.json`. The GitHub Action
+`scripts/sync_scholar.py` fetches the Scholar profile and writes `_data/scholar.json`, adding publication dates and DOIs from arXiv IDs and Crossref; the newest papers also become "Latest news" items. The GitHub Action
 `.github/workflows/sync-scholar.yml` runs it daily (and on demand from the Actions tab) and commits only
 when something changed. Settings (profile id, name spellings to highlight, hidden titles, topic keywords)
 are under `scholar:` in `_config.yml`. If Scholar blocks the request the old data is kept; you can also
