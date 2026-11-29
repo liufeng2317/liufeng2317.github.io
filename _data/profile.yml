@@ -1,16 +1,17 @@
 name: Feng Liu
 name_zh: 刘烽
-role: Ph.D. Candidate
-affiliation: School of Electronic Information and Electrical Engineering, Shanghai Jiao Tong University
-affiliation_short: Shanghai Jiao Tong University
-location: Shanghai, China
-email: liufeng2317@sjtu.edu.cn
+role: Visiting Ph.D. Student
+affiliation_short: Harvard University
+location: Cambridge, MA, USA
+coords: 42.38°N 71.12°W
+station: HRV            # seismic station code shown on the hero seismogram
+email: fengliu@fas.harvard.edu
 avatar: images/avatar.jpg
 tagline: Listening to the Earth, and inverting what it says.
 
 # Paragraphs of the "About" section (Markdown allowed)
 bio:
-  - I am a Ph.D. candidate in the School of Electronic Information and Electrical Engineering at **Shanghai Jiao Tong University**.
+  - I am a Ph.D. candidate in the School of Electronic Information and Electrical Engineering at **Shanghai Jiao Tong University**, currently a visiting Ph.D. student in the Department of Earth and Planetary Sciences at **Harvard University**.
   - I received my M.S. degree in Geophysics from the School of Earth and Space Sciences at the **University of Science and Technology of China**, where I was advised by [Junlun Li](https://ess.ustc.edu.cn/2022/0929/c32208a588693/page.htm).
   - My research centers on seismic monitoring, the scientific interpretation of large earthquakes, and seismological inversion. I am particularly interested in characterizing earthquake sources, imaging subsurface structures, and understanding the physical processes of major seismic events through integrated analysis of seismic observations.
 
@@ -28,7 +29,7 @@ interests:
 links:
   - label: Email
     icon: email
-    url: mailto:liufeng2317@sjtu.edu.cn
+    url: mailto:fengliu@fas.harvard.edu
   - label: Google Scholar
     icon: googlescholar
     url: https://scholar.google.com/citations?hl=zh-CN&user=wxjA8poAAAAJ

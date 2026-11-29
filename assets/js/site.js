@@ -312,7 +312,7 @@
       // Static snapshot: record a small event into the buffer once.
       quake(3.4, false);
       for (let i = 0; i < N * 0.6; i++) { buf[head] = nextSample(); head = (head + 1) % N; }
-      if (readout) readout.textContent = 'STN SJTU · recorded event';
+      if (readout) readout.textContent = 'recorded event';
       draw();
     } else {
       nextAuto = performance.now() + 1400;

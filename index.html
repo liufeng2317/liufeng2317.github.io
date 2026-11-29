@@ -87,13 +87,13 @@ redirect_from:
         </div>
         <figure class="hero__photo reveal">
           <img src="{{ p.avatar | relative_url }}" width="560" height="560" alt="Portrait of {{ p.name }}">
-          <figcaption><span>{{ p.location }}</span><span>31.03°N 121.44°E</span></figcaption>
+          <figcaption><span>{{ p.location }}</span><span>{{ p.coords }}</span></figcaption>
         </figure>
       </div>
 
       <div class="seismo" aria-label="Animated seismogram. Move the pointer to shake it; click to trigger an earthquake.">
         <div class="wrap seismo__meta">
-          <span>STN&nbsp;SJTU · BHZ · LIVE</span>
+          <span>STN&nbsp;{{ p.station }} · BHZ · LIVE</span>
           <span class="seismo__readout" aria-live="polite">move to shake · click to quake</span>
         </div>
         <canvas id="seismo" role="img" aria-hidden="true"></canvas>

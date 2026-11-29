@@ -34,4 +34,4 @@ Local preview: `bundle install && bundle exec jekyll serve`, then open http://lo
 
 For any inquiries or collaboration opportunities, please contact me at:
 
-Email: liufeng2317@sjtu.edu.cn
+Email: fengliu@fas.harvard.edu

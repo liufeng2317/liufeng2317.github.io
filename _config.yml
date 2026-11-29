@@ -1,7 +1,7 @@
 # Site settings
 # Page content lives in _data/*.yml — edit those files to update the homepage.
 title       : "Feng Liu (刘烽)"
-description : "Feng Liu — Ph.D. candidate at Shanghai Jiao Tong University working on seismic monitoring, large-earthquake interpretation and seismological inversion."
+description : "Feng Liu — Ph.D. candidate at Shanghai Jiao Tong University and visiting Ph.D. student at Harvard University, working on seismic monitoring, large-earthquake interpretation and seismological inversion."
 url         : "https://liufeng2317.github.io"
 baseurl     : ""
 lang        : "en"
