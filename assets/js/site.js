@@ -336,53 +336,99 @@
     }
   }
 
-  /* ---------- research-card glyphs: one stylised trace per theme ---------- */
+  /* ---------- research-card glyphs: one small diagram per theme ---------- */
   const glyphs = document.querySelectorAll('.interest__trace');
-  const glyphShapes = {
-    // monitoring: quiet noise with a train of small detected events
-    1: (x, r) => 0.08 * (r() - 0.5) + [0.28, 0.52, 0.76].reduce((s, c, j) => {
-      const t = (x - c) * 60;
-      return s + (t > 0 ? (0.35 + j * 0.12) * Math.exp(-t / 4) * Math.sin(t * 1.9) : 0);
-    }, 0),
-    // large earthquake: P, then a big S with long coda
-    2: (x, r) => {
-      const tp = (x - 0.18) * 80, ts = (x - 0.36) * 80;
-      let v = 0.05 * (r() - 0.5);
-      if (tp > 0) v += 0.25 * Math.exp(-tp / 10) * Math.sin(tp * 1.6);
-      if (ts > 0) v += 0.95 * (1 - Math.exp(-ts / 2)) * Math.exp(-ts / 22) * (Math.sin(ts * 0.9) + 0.4 * (r() - 0.5));
-      return v;
+
+  function strokeTrace(g, fn, w, h, x0 = 0, x1 = 1) {
+    const n = Math.max(60, Math.floor(((x1 - x0) * w) / 1.5));
+    g.beginPath();
+    for (let i = 0; i <= n; i++) {
+      const x = x0 + ((x1 - x0) * i) / n;
+      const y = h / 2 - Math.tanh(fn(x)) * h * 0.42;
+      i ? g.lineTo(x * w, y) : g.moveTo(x * w, y);
+    }
+    g.stroke();
+  }
+
+  const glyphDraw = {
+    // Monitoring: continuous record with small events, each flagged by a detection pick.
+    MON(g, w, h, c) {
+      const r = mulberry32(11);
+      const noise = Array.from({ length: 400 }, () => r() - 0.5);
+      const events = [[0.2, 0.5], [0.47, 0.9], [0.74, 0.65]];
+      const fn = (x) => 0.07 * noise[Math.floor(x * 399)] + events.reduce((v, [t0, a]) => {
+        const t = (x - t0) * 75;
+        return v + (t > 0 ? a * (1 - Math.exp(-t)) * Math.exp(-t / 5) * Math.sin(t * 1.7) : 0);
+      }, 0);
+      g.strokeStyle = c.ink; g.lineWidth = 1.3;
+      strokeTrace(g, fn, w, h);
+      g.strokeStyle = c.accent; g.fillStyle = c.accent; g.lineWidth = 1;
+      events.forEach(([t0]) => {
+        const x = Math.round(t0 * w) + 0.5;
+        g.globalAlpha = 0.55;
+        g.beginPath(); g.moveTo(x, 9); g.lineTo(x, h - 2); g.stroke();
+        g.globalAlpha = 1;
+        g.beginPath(); g.moveTo(x - 3.5, 1.5); g.lineTo(x + 3.5, 1.5); g.lineTo(x, 7); g.closePath(); g.fill();
+      });
     },
-    // inversion: a dispersed surface-wave train (frequency rises with time)
-    3: (x) => {
-      const t = Math.max(0, x - 0.1);
-      const env = Math.exp(-Math.pow((x - 0.5) / 0.24, 2));
-      return 0.8 * env * Math.sin(TAU * (4 * t + 14 * t * t));
+
+    // Inversion: synthetic (dashed) converging onto observed (solid) data.
+    INV(g, w, h, c) {
+      const wave = (x, shift = 0, amp = 1) => {
+        const u = x - shift;
+        return amp * 0.95 * Math.exp(-Math.pow((u - 0.5) / 0.26, 2)) * Math.sin(TAU * 5.5 * u);
+      };
+      g.strokeStyle = c.ink; g.lineWidth = 1.4;
+      strokeTrace(g, (x) => wave(x), w, h);
+      g.strokeStyle = c.accent; g.lineWidth = 1.4; g.setLineDash([3, 2.5]);
+      strokeTrace(g, (x) => wave(x, 0.075 * Math.pow(1 - x, 1.6), 0.55 + 0.45 * x), w, h);
+      g.setLineDash([]);
+    },
+
+    // AI4Science: a waveform feeding a small network; one active path to the output.
+    AI(g, w, h, c) {
+      const pad = 6;
+      const ys = (n) => Array.from({ length: n }, (_, i) => pad + ((h - 2 * pad) * (i + 0.5)) / n);
+      const layers = [[0.4, ys(3)], [0.6, ys(4)], [0.8, ys(3)]].map(([x, col]) => col.map((y) => [x * w, y]));
+      const out = [0.95 * w, h / 2];
+      const inEnd = [0.25 * w, h / 2];
+      const active = [1, 2, 0];
+      const line = (a, b) => { g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); };
+
+      // input waveform
+      g.strokeStyle = c.ink; g.lineWidth = 1.3;
+      strokeTrace(g, (x) => 0.75 * Math.exp(-Math.pow((x - 0.12) / 0.07, 2)) * Math.sin(TAU * 14 * x), w, h, 0, 0.25);
+
+      // edges
+      g.lineWidth = 0.8; g.strokeStyle = c.ink; g.globalAlpha = 0.28;
+      layers[0].forEach((n) => line(inEnd, n));
+      for (let l = 0; l < layers.length - 1; l++) layers[l].forEach((a) => layers[l + 1].forEach((b) => line(a, b)));
+      layers[2].forEach((n) => line(n, out));
+      g.globalAlpha = 1;
+
+      // highlighted path
+      g.strokeStyle = c.accent; g.lineWidth = 1.4;
+      const path = [inEnd, ...active.map((k, l) => layers[l][k]), out];
+      g.beginPath(); path.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke();
+
+      // nodes
+      g.lineWidth = 1.2;
+      layers.forEach((col, l) => col.forEach((n, k) => {
+        g.beginPath(); g.arc(n[0], n[1], 3.2, 0, TAU);
+        g.fillStyle = k === active[l] ? c.accent : c.surface; g.fill();
+        g.strokeStyle = k === active[l] ? c.accent : c.ink; g.stroke();
+      }));
+      g.beginPath(); g.arc(out[0], out[1], 4.2, 0, TAU); g.fillStyle = c.accent; g.fill();
     },
   };
+
   function drawGlyphs() {
-    const ink = cssVar('--muted'), accent = cssVar('--accent');
-    glyphs.forEach((c) => {
-      if (!c.clientWidth) return;
-      const { ctx: g, w, h } = fitCanvas(c);
-      const seed = Number(c.dataset.seed) || 1;
-      const shape = glyphShapes[seed] || glyphShapes[1];
-      const r = mulberry32(seed * 977);
-      const n = Math.max(60, Math.floor(w / 1.5));
-      const pts = [];
-      for (let i = 0; i <= n; i++) {
-        const x = i / n;
-        pts.push([x * w, h / 2 - Math.tanh(shape(x, r)) * h * 0.45]);
-      }
-      const grad = g.createLinearGradient(0, 0, w, 0);
-      grad.addColorStop(0, ink);
-      grad.addColorStop(0.55, ink);
-      grad.addColorStop(1, accent);
-      g.strokeStyle = grad;
-      g.lineWidth = 1.4;
-      g.lineJoin = 'round';
-      g.beginPath();
-      pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
-      g.stroke();
+    const colors = { ink: cssVar('--muted'), accent: cssVar('--accent'), surface: cssVar('--surface') };
+    glyphs.forEach((cv) => {
+      if (!cv.clientWidth) return;
+      const { ctx: g, w, h } = fitCanvas(cv);
+      g.lineJoin = 'round'; g.lineCap = 'round';
+      (glyphDraw[cv.dataset.glyph] || glyphDraw.MON)(g, w, h, colors);
     });
   }
   drawGlyphs();

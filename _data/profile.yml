@@ -19,12 +19,12 @@ interests:
   - title: Seismic Monitoring
     code: MON
     text: Real-time, AI-assisted earthquake monitoring with dense nodal arrays and telemetered stations.
-  - title: Large Earthquakes
-    code: SRC
-    text: Characterizing earthquake sources and the physical processes behind major seismic events.
   - title: Seismological Inversion
     code: INV
     text: Imaging subsurface structure with differentiable full-waveform and surface-wave inversion.
+  - title: AI4Science
+    code: AI
+    text: Foundation models, LLMs and autonomous agents for Earth science, from seismic signals to Earth observation.
 
 links:
   - label: Email

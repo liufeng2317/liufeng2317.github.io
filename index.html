@@ -140,7 +140,7 @@ redirect_from:
             {%- for it in p.interests %}
             <li class="interest reveal">
               <span class="interest__code">{{ it.code }}</span>
-              <canvas class="interest__trace" data-seed="{{ forloop.index }}" aria-hidden="true"></canvas>
+              <canvas class="interest__trace" data-glyph="{{ it.code }}" aria-hidden="true"></canvas>
               <h3>{{ it.title }}</h3>
               <p>{{ it.text }}</p>
             </li>
@@ -207,7 +207,7 @@ redirect_from:
                 <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All</button>
                 <button type="button" class="chip" data-filter="inversion" aria-pressed="false">Inversion</button>
                 <button type="button" class="chip" data-filter="monitoring" aria-pressed="false">Monitoring</button>
-                <button type="button" class="chip" data-filter="ai" aria-pressed="false">AI for Science</button>
+                <button type="button" class="chip" data-filter="ai" aria-pressed="false">AI4Science</button>
               </div>
             </div>
             <ol class="pubs">
@@ -219,7 +219,7 @@ redirect_from:
                 <div>
                   <a class="pub__title" href="{{ pub.url }}" target="_blank" rel="noopener">{{ pub.title | escape }}</a>
                   <p class="authors">{{ authors }}</p>
-                  <p class="pub__venue"><span class="tag tag--{{ pub.topic }}">{% case pub.topic %}{% when 'ai' %}AI for Science{% else %}{{ pub.topic }}{% endcase %}</span> <em>{{ pub.venue | escape }}</em>{% if pub.code %} · <a href="{{ pub.code }}" target="_blank" rel="noopener">code</a>{% endif %}</p>
+                  <p class="pub__venue"><span class="tag tag--{{ pub.topic }}">{% case pub.topic %}{% when 'ai' %}AI4Science{% else %}{{ pub.topic }}{% endcase %}</span> <em>{{ pub.venue | escape }}</em>{% if pub.code %} · <a href="{{ pub.code }}" target="_blank" rel="noopener">code</a>{% endif %}</p>
                 </div>
                 {%- if pub.citations and pub.citations > 0 %}
                 <span class="pub__cites" title="{{ pub.citations }} citations on Google Scholar"><b>{{ pub.citations }}</b>cited</span>
