@@ -86,17 +86,17 @@
   const starIcon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg>';
   const starEls = document.querySelectorAll('.stars[data-repo]');
   const repos = [...new Set([...starEls].map((el) => el.dataset.repo))];
-  repos.forEach(async (repo) => {
+  const loadStars = async (repo) => {
     const key = 'stars:' + repo;
     let count = null;
     try { count = sessionStorage.getItem(key); } catch (e) { /* storage unavailable */ }
     if (count === null) {
       try {
         const res = await fetch('https://api.github.com/repos/' + repo);
-        if (!res.ok) return;
+        if (!res.ok) return null;
         count = String((await res.json()).stargazers_count);
         try { sessionStorage.setItem(key, count); } catch (e) { /* storage unavailable */ }
-      } catch (e) { return; }
+      } catch (e) { return null; }
     }
     starEls.forEach((el) => {
       if (el.dataset.repo === repo) {
@@ -104,6 +104,17 @@
         el.title = count + ' stars on GitHub';
       }
     });
+    return Number(count);
+  };
+  Promise.all(repos.map(loadStars)).then((counts) => {
+    // Total for the Open source header, shown only when every project loaded.
+    const total = document.querySelector('.repos__total');
+    const projectRepos = new Set([...document.querySelectorAll('.repo .stars')].map((el) => el.dataset.repo));
+    const own = counts.filter((n, i) => projectRepos.has(repos[i]));
+    if (total && own.length && own.every((n) => n !== null)) {
+      total.querySelector('b').textContent = own.reduce((a, b) => a + b, 0);
+      total.hidden = false;
+    }
   });
 
   /* ---------- helpers ---------- */

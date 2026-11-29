@@ -241,14 +241,28 @@ redirect_from:
           <h2>Open source</h2>
         </header>
         <div class="section__body">
+          <p class="repos__stats">
+            <a href="https://github.com/{{ site.data.projects[0].repo | split: '/' | first }}" target="_blank" rel="noopener">{% include icon.html name="github" %}GitHub</a>
+            <span>{{ site.data.projects.size }} projects</span>
+            <span class="repos__total" hidden><b></b> stars</span>
+          </p>
           <div class="repos">
             {%- for r in site.data.projects %}
-            <a class="repo reveal" href="{{ r.url }}" target="_blank" rel="noopener">
-              <span class="repo__top">{% include icon.html name="github" %}<span>{{ r.repo }}</span>{% include icon.html name="arrow" %}</span>
-              <strong class="repo__name">{{ r.name }}</strong>
-              <span class="repo__text">{{ r.text }}</span>
-              <span class="repo__foot"><span>{{ r.lang }}</span><span class="stars" data-repo="{{ r.repo }}"></span></span>
-            </a>
+            <article class="repo reveal">
+              <header class="repo__top">
+                <span class="repo__kind">{{ r.kind }}</span>
+                <span class="stars" data-repo="{{ r.repo }}"></span>
+              </header>
+              <h3 class="repo__name"><a href="https://github.com/{{ r.repo }}" target="_blank" rel="noopener">{{ r.name }}</a>{% include icon.html name="arrow" %}</h3>
+              <p class="repo__text">{{ r.text }}</p>
+              <p class="repo__links">
+                <a class="btn" href="https://github.com/{{ r.repo }}" target="_blank" rel="noopener">{% include icon.html name="github" %}Code</a>
+                {%- for l in r.links %}
+                <a class="btn" href="{{ l.url }}" target="_blank" rel="noopener">{% include icon.html name=l.icon %}{{ l.label }}</a>
+                {%- endfor %}
+              </p>
+              <footer class="repo__foot"><span>{{ r.repo }}</span><span>{{ r.lang }}</span><span>{{ r.license }}</span></footer>
+            </article>
             {%- endfor %}
           </div>
         </div>

@@ -1,10 +1,39 @@
+# Open-source projects. Star counts load live from GitHub.
+# links: extra buttons next to "Code"; icon is one of globe | paper | database
 - name: ADFWI
+  kind: Framework
   repo: liufeng2317/ADFWI
-  url: https://github.com/liufeng2317/ADFWI
   lang: Python · PyTorch
-  text: An automatic-differentiation-based full-waveform inversion framework implemented in PyTorch.
+  license: MIT
+  text: Automatic-differentiation-based full-waveform inversion in PyTorch, with acoustic, elastic and anisotropic physics and pluggable misfits, regularizers and optimizers.
+  links:
+    - { label: Docs, icon: globe, url: "http://www.adfwi.cn/" }
+    - { label: Paper, icon: paper, url: "https://doi.org/10.1029/2024JH000542" }
 - name: ADsurf
+  kind: Toolkit
   repo: liufeng2317/ADsurf
-  url: https://github.com/liufeng2317/ADsurf
   lang: Python · PyTorch
-  text: Automatic-differentiation-based multimodal surface-wave dispersion inversion.
+  license: MIT
+  text: Automatic-differentiation-based multimodal surface-wave dispersion inversion, GPU-accelerated and with uncertainty estimates.
+  links:
+    - { label: Paper, icon: paper, url: "https://doi.org/10.1093/gji/ggae155" }
+- name: DispFormer
+  kind: Pretrained model
+  repo: liufeng2317/DispFormer
+  lang: Python · PyTorch
+  license: MIT
+  text: A pretrained transformer with physical constraints for dispersion-curve inversion that handles dispersion data of any length.
+  links:
+    - { label: Paper, icon: paper, url: "https://doi.org/10.1029/2025JH000648" }
+    - { label: Dataset, icon: database, url: "https://doi.org/10.5281/zenodo.14619577" }
+- name: OpenSWI
+  kind: Benchmark dataset
+  repo: liufeng2317/OpenSWI
+  lang: Dataset
+  license: CC BY 4.0
+  text: A massive-scale benchmark dataset for surface-wave dispersion-curve inversion, with shallow (~3 km), deep (~300 km) and real-world observational subsets.
+  links:
+    - { label: Website, icon: globe, url: "https://liufeng2317.github.io/OpenSWI/" }
+    - { label: Paper, icon: paper, url: "https://doi.org/10.5194/essd-18-2769-2026" }
+    - { label: Hugging Face, icon: database, url: "https://huggingface.co/datasets/LiuFeng2317/OpenSWI" }
+    - { label: Zenodo, icon: database, url: "https://doi.org/10.5281/zenodo.16874111" }

@@ -14,7 +14,7 @@ The homepage is a single Jekyll page (`index.html`) built by GitHub Pages. All t
 | `_data/news.yml` | Hand-written news (awards, talks…); paper news is generated from Scholar and merged in by date |
 | `_data/scholar.json` | **Generated** — publication list synced from Google Scholar (do not edit) |
 | `_data/publications.yml` | Hand-curated papers: featured cards, plus DOI/code/topic overrides for the synced list |
-| `_data/projects.yml` | Open-source repositories (star counts load live from GitHub) |
+| `_data/projects.yml` | Open-source projects: type, description, links (docs, paper, dataset); star counts load live from GitHub |
 | `_data/education.yml`, `_data/honors.yml` | Timeline section |
 
 Styles are in `assets/css/site.css`, the interactive seismogram and other behaviour in `assets/js/site.js`. Fonts are self-hosted in `assets/fonts/`.
