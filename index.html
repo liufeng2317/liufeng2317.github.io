@@ -1,0 +1,297 @@
+---
+permalink: /
+redirect_from:
+  - /about/
+  - /about.html
+---
+{%- assign p = site.data.profile -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ p.name }} ({{ p.name_zh }}) · Seismology &amp; Inversion</title>
+  <meta name="description" content="{{ site.description }}">
+  <meta name="author" content="{{ p.name }}">
+  <link rel="canonical" href="{{ site.url }}/">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="{{ p.name }} ({{ p.name_zh }})">
+  <meta property="og:description" content="{{ site.description }}">
+  <meta property="og:url" content="{{ site.url }}/">
+  <meta property="og:image" content="{{ site.url }}/{{ p.avatar }}">
+  <meta name="google-site-verification" content="{{ site.google_site_verification }}">
+  <meta name="msvalidate.01" content="{{ site.bing_site_verification }}">
+  <meta name="baidu-site-verification" content="{{ site.baidu_site_verification }}">
+  <meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1012" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="{{ '/images/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="icon" href="{{ '/images/favicon.ico' | relative_url }}" sizes="any">
+  <link rel="apple-touch-icon" href="{{ '/images/apple-touch-icon.png' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/instrument-serif.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/inter-var.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <script>
+    // Apply a saved theme before first paint to avoid a flash.
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "{{ p.name }}",
+    "alternateName": "{{ p.name_zh }}",
+    "jobTitle": "{{ p.role }}",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "{{ p.affiliation_short }}" },
+    "url": "{{ site.url }}/",
+    "image": "{{ site.url }}/{{ p.avatar }}",
+    "sameAs": [{% for l in p.links %}{% unless l.icon == 'email' %}"{{ l.url }}"{% unless forloop.last %}, {% endunless %}{% endunless %}{% endfor %}]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#about">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="#top" aria-label="Back to top">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 17h7l2.5-7 4 15 3.5-19 3 14 1.8-3H30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>{{ p.name }}</span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Papers</a>
+        <a href="#code">Code</a>
+        <a href="#timeline">Timeline</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></g></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5 8.5 8.5 0 1 0 20.5 14.6z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ───────────── Hero ───────────── -->
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow reveal"><span class="dot"></span>{{ p.role }} · {{ p.affiliation_short }}</p>
+          <h1 class="hero__name reveal">{{ p.name }} <span class="zh" lang="zh-CN">{{ p.name_zh }}</span></h1>
+          <p class="hero__tagline reveal">{{ p.tagline }}</p>
+          <ul class="links reveal">
+            {%- for l in p.links %}
+            <li><a href="{{ l.url }}" {% unless l.icon == 'email' %}target="_blank" rel="noopener"{% endunless %} aria-label="{{ l.label }}">{% include icon.html name=l.icon %}<span>{{ l.label }}</span></a></li>
+            {%- endfor %}
+          </ul>
+        </div>
+        <figure class="hero__photo reveal">
+          <img src="{{ p.avatar | relative_url }}" width="560" height="560" alt="Portrait of {{ p.name }}">
+          <figcaption><span>{{ p.location }}</span><span>31.03°N 121.44°E</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="seismo" aria-label="Animated seismogram. Move the pointer to shake it; click to trigger an earthquake.">
+        <div class="wrap seismo__meta">
+          <span>STN&nbsp;SJTU · BHZ · LIVE</span>
+          <span class="seismo__readout" aria-live="polite">move to shake · click to quake</span>
+        </div>
+        <canvas id="seismo" role="img" aria-hidden="true"></canvas>
+      </div>
+    </section>
+
+    <!-- ───────────── About & News ───────────── -->
+    <section id="about" class="section">
+      <div class="wrap section__grid">
+        <header class="section__head">
+          <span class="section__num">01</span>
+          <h2>About</h2>
+        </header>
+        <div class="section__body about">
+          <div class="prose">
+            {%- for para in p.bio %}
+            <p>{{ para | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+            {%- endfor %}
+          </div>
+          <aside class="news">
+            <h3 class="label">Latest news</h3>
+            <ol>
+              {%- for n in site.data.news %}
+              <li><time>{{ n.date }}</time><p>{{ n.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p></li>
+              {%- endfor %}
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Research ───────────── -->
+    <section id="research" class="section">
+      <div class="wrap section__grid">
+        <header class="section__head">
+          <span class="section__num">02</span>
+          <h2>Research</h2>
+        </header>
+        <div class="section__body">
+          <ol class="interests">
+            {%- for it in p.interests %}
+            <li class="interest reveal">
+              <span class="interest__code">{{ it.code }}</span>
+              <canvas class="interest__trace" data-seed="{{ forloop.index }}" aria-hidden="true"></canvas>
+              <h3>{{ it.title }}</h3>
+              <p>{{ it.text }}</p>
+            </li>
+            {%- endfor %}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Publications ───────────── -->
+    <section id="publications" class="section">
+      <div class="wrap section__grid">
+        <header class="section__head">
+          <span class="section__num">03</span>
+          <h2>Publications</h2>
+        </header>
+        <div class="section__body">
+          <div class="featured">
+            {%- for pub in site.data.publications %}{% if pub.featured %}
+            <article class="paper reveal">
+              <a class="paper__cover" href="{{ pub.url }}" target="_blank" rel="noopener" tabindex="-1">
+                <img src="{{ pub.cover | relative_url }}" alt="Overview figure for {{ pub.title }}" loading="lazy">
+              </a>
+              <div class="paper__body">
+                <div class="paper__main">
+                  <p class="paper__meta"><span class="badge">{{ pub.venue_short }}</span><span>{{ pub.year }}</span></p>
+                  <h3><a href="{{ pub.url }}" target="_blank" rel="noopener">{{ pub.title }}</a></h3>
+                  <p class="authors">{{ pub.authors | replace: 'Liu, F.', '<strong>Liu, F.</strong>' }}</p>
+                  <p class="actions">
+                    <a class="btn" href="{{ pub.url }}" target="_blank" rel="noopener">{% include icon.html name="paper" %}Paper</a>
+                    {%- if pub.code %}
+                    <a class="btn" href="{{ pub.code }}" target="_blank" rel="noopener">{% include icon.html name="github" %}Code<span class="stars" data-repo="{{ pub.repo }}"></span></a>
+                    {%- endif %}
+                  </p>
+                </div>
+                {%- if pub.highlights %}
+                <ul class="highlights">
+                  {%- for h in pub.highlights %}
+                  <li>{{ h | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+                  {%- endfor %}
+                </ul>
+                {%- endif %}
+              </div>
+            </article>
+            {%- endif %}{% endfor %}
+          </div>
+
+          {%- assign gs = site.data.scholar %}
+          {%- assign pubs = gs.publications | default: site.data.publications %}
+          <div class="publist">
+            <div class="publist__head">
+              <div>
+                <h3 class="label">All publications</h3>
+                {%- if gs %}
+                <p class="publist__stats">
+                  <a href="{{ gs.profile }}" target="_blank" rel="noopener">{% include icon.html name="googlescholar" %}Google Scholar</a>
+                  <span><b>{{ gs.stats.citations }}</b> citations</span>
+                  <span>h-index <b>{{ gs.stats.h_index }}</b></span>
+                  <span class="publist__updated">synced {{ gs.updated }}</span>
+                </p>
+                {%- endif %}
+              </div>
+              <div class="filters" role="group" aria-label="Filter publications by topic">
+                <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="chip" data-filter="inversion" aria-pressed="false">Inversion</button>
+                <button type="button" class="chip" data-filter="monitoring" aria-pressed="false">Monitoring</button>
+                <button type="button" class="chip" data-filter="ai" aria-pressed="false">AI for Science</button>
+              </div>
+            </div>
+            <ol class="pubs">
+              {%- for pub in pubs %}
+              {%- assign authors = pub.authors | escape | replace: 'Liu, F.', '<strong>Liu, F.</strong>' %}
+              {%- for name in site.scholar.me %}{% capture strong %}<strong>{{ name }}</strong>{% endcapture %}{% assign authors = authors | replace: name, strong %}{% endfor %}
+              <li class="pub" data-topic="{{ pub.topic }}" data-year="{{ pub.year }}">
+                <span class="pub__year">{{ pub.year }}</span>
+                <div>
+                  <a class="pub__title" href="{{ pub.url }}" target="_blank" rel="noopener">{{ pub.title | escape }}</a>
+                  <p class="authors">{{ authors }}</p>
+                  <p class="pub__venue"><span class="tag tag--{{ pub.topic }}">{% case pub.topic %}{% when 'ai' %}AI for Science{% else %}{{ pub.topic }}{% endcase %}</span> <em>{{ pub.venue | escape }}</em>{% if pub.code %} · <a href="{{ pub.code }}" target="_blank" rel="noopener">code</a>{% endif %}</p>
+                </div>
+                {%- if pub.citations and pub.citations > 0 %}
+                <span class="pub__cites" title="{{ pub.citations }} citations on Google Scholar"><b>{{ pub.citations }}</b>cited</span>
+                {%- endif %}
+              </li>
+              {%- endfor %}
+            </ol>
+            <button type="button" class="pubs__more" hidden>Show all {{ pubs.size }} publications</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Open source ───────────── -->
+    <section id="code" class="section">
+      <div class="wrap section__grid">
+        <header class="section__head">
+          <span class="section__num">04</span>
+          <h2>Open source</h2>
+        </header>
+        <div class="section__body">
+          <div class="repos">
+            {%- for r in site.data.projects %}
+            <a class="repo reveal" href="{{ r.url }}" target="_blank" rel="noopener">
+              <span class="repo__top">{% include icon.html name="github" %}<span>{{ r.repo }}</span>{% include icon.html name="arrow" %}</span>
+              <strong class="repo__name">{{ r.name }}</strong>
+              <span class="repo__text">{{ r.text }}</span>
+              <span class="repo__foot"><span>{{ r.lang }}</span><span class="stars" data-repo="{{ r.repo }}"></span></span>
+            </a>
+            {%- endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Timeline ───────────── -->
+    <section id="timeline" class="section">
+      <div class="wrap section__grid">
+        <header class="section__head">
+          <span class="section__num">05</span>
+          <h2>Timeline</h2>
+        </header>
+        <div class="section__body timeline">
+          <div>
+            <h3 class="label">Education</h3>
+            <ol class="edu">
+              {%- for e in site.data.education %}
+              <li class="reveal">
+                <time>{{ e.period }}</time>
+                <strong>{{ e.school }}</strong>
+                <span>{{ e.degree }} · {{ e.field }}</span>
+              </li>
+              {%- endfor %}
+            </ol>
+          </div>
+          <div>
+            <h3 class="label">Honors &amp; awards</h3>
+            <ul class="honors">
+              {%- for h in site.data.honors %}
+              <li><time>{{ h.date }}</time><span><strong>{{ h.title }}</strong><em>{{ h.org }}</em></span></li>
+              {%- endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>© {{ site.time | date: '%Y' }} {{ p.name }} · {{ p.name_zh }}</p>
+      <p><a href="mailto:{{ p.email }}">{{ p.email }}</a></p>
+    </div>
+  </footer>
+
+  <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+</body>
+</html>

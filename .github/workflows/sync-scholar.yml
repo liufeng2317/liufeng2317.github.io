@@ -1,0 +1,42 @@
+name: Sync Google Scholar
+
+on:
+  schedule:
+    - cron: "23 1 * * *"   # daily, 09:23 Beijing time
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - _config.yml
+      - _data/publications.yml
+      - scripts/sync_scholar.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-scholar
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - run: python scripts/sync_scholar.py
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- _data/scholar.json; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/scholar.json
+          git commit -m "Sync Google Scholar publications"
+          git pull --rebase
+          git push

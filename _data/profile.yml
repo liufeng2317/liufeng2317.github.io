@@ -1,0 +1,43 @@
+name: Feng Liu
+name_zh: 刘烽
+role: Ph.D. Candidate
+affiliation: School of Electronic Information and Electrical Engineering, Shanghai Jiao Tong University
+affiliation_short: Shanghai Jiao Tong University
+location: Shanghai, China
+email: liufeng2317@sjtu.edu.cn
+avatar: images/avatar.jpg
+tagline: Listening to the Earth, and inverting what it says.
+
+# Paragraphs of the "About" section (Markdown allowed)
+bio:
+  - I am a Ph.D. candidate in the School of Electronic Information and Electrical Engineering at **Shanghai Jiao Tong University**.
+  - I received my M.S. degree in Geophysics from the School of Earth and Space Sciences at the **University of Science and Technology of China**, where I was advised by [Junlun Li](https://ess.ustc.edu.cn/2022/0929/c32208a588693/page.htm).
+  - My research centers on seismic monitoring, the scientific interpretation of large earthquakes, and seismological inversion. I am particularly interested in characterizing earthquake sources, imaging subsurface structures, and understanding the physical processes of major seismic events through integrated analysis of seismic observations.
+
+interests:
+  - title: Seismic Monitoring
+    code: MON
+    text: Real-time, AI-assisted earthquake monitoring with dense nodal arrays and telemetered stations.
+  - title: Large Earthquakes
+    code: SRC
+    text: Characterizing earthquake sources and the physical processes behind major seismic events.
+  - title: Seismological Inversion
+    code: INV
+    text: Imaging subsurface structure with differentiable full-waveform and surface-wave inversion.
+
+links:
+  - label: Email
+    icon: email
+    url: mailto:liufeng2317@sjtu.edu.cn
+  - label: Google Scholar
+    icon: googlescholar
+    url: https://scholar.google.com/citations?hl=zh-CN&user=wxjA8poAAAAJ
+  - label: GitHub
+    icon: github
+    url: https://github.com/liufeng2317
+  - label: ORCID
+    icon: orcid
+    url: https://orcid.org/0009-0006-3381-2242
+  - label: ResearchGate
+    icon: researchgate
+    url: https://www.researchgate.net/profile/Feng-Liu-257/research

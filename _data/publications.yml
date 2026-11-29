@@ -1,0 +1,67 @@
+# Hand-curated paper metadata. Newest first.
+#
+# The "All publications" list is synced from Google Scholar into _data/scholar.json
+# (scripts/sync_scholar.py). Entries here are matched to Scholar by title and
+# override its links and topic, so add a paper here to give it a DOI link, a code
+# link or a specific topic.
+#
+#   featured: true + cover:  also show it as a large card with its figure
+#   topic: inversion | monitoring | ai
+#   "Liu, F." in `authors` is highlighted automatically.
+- title: Self-Reinforced Deep Priors for Reparameterized Full Waveform Inversion
+  authors: Zou, G., Li, J., Liu, F., Zheng, X., Xie, J., & Chen, G.
+  year: 2025
+  venue: arXiv
+  venue_short: arXiv
+  preprint: true
+  url: https://doi.org/10.48550/ARXIV.2512.08284
+  topic: inversion
+
+- title: Automatic Differentiation-Based Full Waveform Inversion With Flexible Workflows
+  authors: Liu, F., Li, H., Zou, G., & Li, J.
+  year: 2025
+  venue: "Journal of Geophysical Research: Machine Learning and Computation"
+  venue_short: JGR M&C
+  url: https://doi.org/10.1029/2024JH000542
+  code: https://github.com/liufeng2317/ADFWI
+  repo: liufeng2317/ADFWI
+  topic: inversion
+  featured: true
+  cover: images/papers/adfwi.jpg
+  highlights:
+    - "**ADFWI** — a PyTorch full-waveform inversion framework built on automatic differentiation."
+    - "**Multi-physics** — acoustic, elastic and anisotropic wave propagation."
+    - "**Multi-workflow** — mix-and-match misfits, regularizations and optimizers."
+    - "**Multi-platform** — CPU and GPU with parallel computing support."
+
+- title: "Real-Time Local Shear-Wave Splitting Measurement: Application to the Vicinity of the Baihetan Hydropower Plant"
+  authors: Han, X., Li, Z., Liu, F., Li, J., & Yao, H.
+  year: 2025
+  venue: Bulletin of the Seismological Society of America
+  venue_short: BSSA
+  url: https://doi.org/10.1785/0120240066
+  topic: monitoring
+
+- title: Multimodal Surface Wave Inversion with Automatic Differentiation
+  authors: Liu, F., Li, J., Fu, L., & Lu, L.
+  year: 2024
+  venue: Geophysical Journal International
+  venue_short: GJI
+  url: https://doi.org/10.1093/gji/ggae155
+  code: https://github.com/liufeng2317/ADsurf
+  repo: liufeng2317/ADsurf
+  topic: inversion
+  featured: true
+  cover: images/papers/adsurf.jpg
+  highlights:
+    - "**ADsurf** — a PyTorch framework for multimodal surface-wave inversion via automatic differentiation."
+    - "**High-performance** — GPU-optimized with parallel computing support."
+    - "**Uncertainty quantification** — uncertainty estimates for inversion results."
+
+- title: "A Real-Time AI-Assisted Seismic Monitoring System Based on New Nodal Stations with 4G Telemetry and Its Application in the Yangbi MS 6.4 Aftershock Monitoring in Southwest China"
+  authors: Li, J., Yao, H., Wang, B., Yang, Y., Hu, X., Zhang, L., Ye, B., Yang, J., Li, X., Liu, F., Chen, G., Guo, C., & Yang, W.
+  year: 2022
+  venue: Earthquake Research Advances
+  venue_short: ERA
+  url: https://doi.org/10.1016/j.eqrea.2021.100033
+  topic: monitoring

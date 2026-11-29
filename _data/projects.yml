@@ -1,0 +1,10 @@
+- name: ADFWI
+  repo: liufeng2317/ADFWI
+  url: https://github.com/liufeng2317/ADFWI
+  lang: Python · PyTorch
+  text: An automatic-differentiation-based full-waveform inversion framework implemented in PyTorch.
+- name: ADsurf
+  repo: liufeng2317/ADsurf
+  url: https://github.com/liufeng2317/ADsurf
+  lang: Python · PyTorch
+  text: Automatic-differentiation-based multimodal surface-wave dispersion inversion.

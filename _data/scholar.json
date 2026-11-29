@@ -1,0 +1,266 @@
+{
+  "profile": "https://scholar.google.com/citations?user=wxjA8poAAAAJ",
+  "stats": {
+    "citations": 244,
+    "h_index": 9,
+    "i10_index": 9
+  },
+  "publications": [
+    {
+      "title": "Spatial-Temporal-Spectral Unified Modeling for Remote Sensing Dense Prediction",
+      "authors": "S Zhao, F Liu, X Zhang, H Chen, P Xiao, J Wang, W Xuan, N Yokoya, ...",
+      "venue": "IEEE Transactions on Geoscience and Remote Sensing",
+      "year": 2026,
+      "citations": 1,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:dhFuZR0502QC",
+      "preprint": false,
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:dhFuZR0502QC",
+      "topic": "ai"
+    },
+    {
+      "title": "A-sr: Self-evolving agentic llms for symbolic regression via hierarchical coordination",
+      "authors": "W Zhao, D Liu, K Xu, F Liu, Z Zhao, F Ben, S Wang, W Li, YN Wu, F Ling, ...",
+      "venue": "arXiv preprint arXiv:2608.04872",
+      "year": 2026,
+      "citations": 6,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:4DMP91E08xMC",
+      "preprint": true,
+      "url": "https://arxiv.org/abs/2608.04872",
+      "topic": "ai"
+    },
+    {
+      "title": "AutoSupervision: Closing the feedback loop in scientific workflows with grounded revision verification",
+      "authors": "H Li, E Jung, W Zhao, F Liu, J Wang, K Xu, Z Guo, Z Chen, B Fei, F Ling, ...",
+      "venue": "arXiv preprint arXiv:2607.27845",
+      "year": 2026,
+      "citations": 2,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:aqlVkmm33-oC",
+      "preprint": true,
+      "url": "https://arxiv.org/abs/2607.27845",
+      "topic": "ai"
+    },
+    {
+      "title": "Earth Science Foundation Models: From Perception to Reasoning and Discovery",
+      "authors": "X Zhao, B Liu, Y Zhang, Z Song, W Xu, F Liu, F Wang, B Fei, F Ling, ...",
+      "venue": "arXiv preprint arXiv:2605.12542",
+      "year": 2026,
+      "citations": 0,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:qxL8FJ1GzNcC",
+      "preprint": true,
+      "url": "https://arxiv.org/abs/2605.12542",
+      "topic": "ai"
+    },
+    {
+      "title": "SeisMoLLM: Advancing seismic monitoring via cross‐modal transfer with pretrained large language model",
+      "authors": "W Xinghao, F Liu, R Su, Z Wang, L Fang, L Zhou, L Bai, W Ouyang",
+      "venue": "Geophysical Research Letters 53 (8), e2025GL118505",
+      "year": 2026,
+      "citations": 22,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:4TOpqqG69KYC",
+      "preprint": false,
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:4TOpqqG69KYC",
+      "topic": "monitoring"
+    },
+    {
+      "title": "OpenSWI: a massive-scale benchmark dataset for surface wave dispersion curve inversion",
+      "authors": "F Liu, S Zhao, X Gu, F Ling, P Zhuang, Y Li, R Su, L Fang, L Zhou, ...",
+      "venue": "Earth System Science Data 2026 (18), 2769–2798",
+      "year": 2026,
+      "citations": 7,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:M3ejUd6NZC8C",
+      "preprint": false,
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:M3ejUd6NZC8C",
+      "topic": "inversion"
+    },
+    {
+      "title": "A Multi-physics Alternating Coupled Inversion Using Gravity and Full Waveform Data in Salt Dome",
+      "authors": "S Dong, J Gao, Y Li, Z Gao, B Wu, F Liu",
+      "venue": "arXiv preprint arXiv:2603.26191",
+      "year": 2026,
+      "citations": 0,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:_kc_bZDykSQC",
+      "preprint": true,
+      "url": "https://arxiv.org/abs/2603.26191",
+      "topic": "inversion"
+    },
+    {
+      "title": "Openearth-agent: From tool calling to tool creation for open-environment earth observation",
+      "authors": "S Zhao*, F Liu*, X Zhang, H Chen, X Gu, Z Jiang, F Ling, B Fei, W Zhang, ...",
+      "venue": "arXiv preprint arXiv:2603.22148",
+      "year": 2026,
+      "citations": 10,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:YOwf2qJgpHMC",
+      "preprint": true,
+      "url": "https://arxiv.org/abs/2603.22148",
+      "topic": "ai"
+    },
+    {
+      "title": "Trace: A multi-agent system for autonomous physical reasoning for seismology",
+      "authors": "F Liu, X Cui, J Xu, X Wang, Z Guo, J Wang, SM Mousavi, X Gu, H Chen, ...",
+      "venue": "arXiv preprint arXiv:2603.21152",
+      "year": 2026,
+      "citations": 2,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:ULOm3_A8WrAC",
+      "preprint": true,
+      "url": "https://arxiv.org/abs/2603.21152",
+      "topic": "monitoring"
+    },
+    {
+      "title": "Efficient Transient Electromagnetic Inversion with Automatic Differentiation",
+      "authors": "J Lin, Y Zhao, F Liu, J Chen, J Li, Y Zhang",
+      "venue": "IEEE Transactions on Geoscience and Remote Sensing",
+      "year": 2026,
+      "citations": 0,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:Zph67rFs4hoC",
+      "preprint": false,
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:Zph67rFs4hoC",
+      "topic": "inversion"
+    },
+    {
+      "title": "Transforming weather data from pixel to latent space",
+      "authors": "S Zhao, F Liu, X Zhang, H Chen, T Han, J Gong, R Tao, P Xiao, L Bai, ...",
+      "venue": "ICML 2026 (Oral) 306",
+      "year": 2026,
+      "citations": 7,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:9ZlFYXVOiuMC",
+      "preprint": false,
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:9ZlFYXVOiuMC",
+      "topic": "ai"
+    },
+    {
+      "title": "SCP: Accelerating discovery with a global web of autonomous scientific agents",
+      "authors": "Y Jiang, W Lou, L Wang, Z Tang, S Feng, J Lu, H Sun, Y Pan, S Gu, H Su, ..., F Liu",
+      "venue": "arXiv preprint arXiv:2512.24189",
+      "year": 2025,
+      "citations": 4,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:kNdYIx-mwKoC",
+      "preprint": true,
+      "url": "https://arxiv.org/abs/2512.24189",
+      "topic": "ai"
+    },
+    {
+      "title": "Deep reparameterization for full waveform inversion: Architecture benchmarking, robust inversion, and multiphysics extension",
+      "authors": "F Liu, YX Li, R Su, JP Huang, L Bai",
+      "venue": "Petroleum Science",
+      "year": 2025,
+      "citations": 10,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:roLk4NBRz8UC",
+      "preprint": false,
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:roLk4NBRz8UC",
+      "topic": "inversion"
+    },
+    {
+      "title": "Probing scientific general intelligence of llms with scientist-aligned workflows",
+      "authors": "W Xu, Y Zhou, Y Zhou, Q Cao, S Li, J Bu, B Liu, Y Chen, X He, X Zhao, ..., F Liu",
+      "venue": "arXiv preprint arXiv:2512.16969",
+      "year": 2025,
+      "citations": 20,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:3fE2CSJIrl8C",
+      "preprint": true,
+      "url": "https://arxiv.org/abs/2512.16969",
+      "topic": "ai"
+    },
+    {
+      "title": "Self-Reinforced Deep Priors for Reparameterized Full Waveform Inversion",
+      "authors": "G Zou, J Li, F Liu, X Zheng, J Xie, G Chen",
+      "venue": "arXiv preprint arXiv:2512.08284",
+      "year": 2025,
+      "citations": 2,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:MXK_kJrjxJIC",
+      "preprint": true,
+      "url": "https://doi.org/10.48550/ARXIV.2512.08284",
+      "topic": "inversion"
+    },
+    {
+      "title": "DispFormer: A pretrained transformer incorporating physical constraints for dispersion curve inversion",
+      "authors": "F Liu, B Deng, R Su, L Bai, W Ouyang",
+      "venue": "Journal of Geophysical Research: Machine Learning and Computation 2 (3 …",
+      "year": 2025,
+      "citations": 14,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:5nxA0vEk-isC",
+      "preprint": false,
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:5nxA0vEk-isC",
+      "topic": "inversion"
+    },
+    {
+      "title": "OmniEarth-Bench: Towards Holistic Evaluation of Earth's Six Spheres and Cross-Spheres Interactions with Multimodal Observational Earth Data",
+      "authors": "F Wang, M Chen, X He, YF Zhang, Y Li, F Liu, Z Guo, Z Hu, J Wang, J Xu, ...",
+      "venue": "arXiv preprint arXiv:2505.23522",
+      "year": 2025,
+      "citations": 21,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:hqOjcs7Dif8C",
+      "preprint": true,
+      "url": "https://arxiv.org/abs/2505.23522",
+      "topic": "ai"
+    },
+    {
+      "title": "Real‐Time Local Shear‐Wave Splitting Measurement: Application to the Vicinity of the Baihetan Hydropower Plant",
+      "authors": "X Han, Z Li, F Liu, J Li, H Yao",
+      "venue": "Bulletin of the Seismological Society of America 115 (2), 505-515",
+      "year": 2025,
+      "citations": 3,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:ufrVoPGSRksC",
+      "preprint": false,
+      "url": "https://doi.org/10.1785/0120240066",
+      "topic": "monitoring"
+    },
+    {
+      "title": "Automatic differentiation‐based full waveform inversion with flexible workflows",
+      "authors": "F Liu, H Li, G Zou, J Li",
+      "venue": "Journal of Geophysical Research: Machine Learning and Computation 2 (1 …",
+      "year": 2025,
+      "citations": 44,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:eQOLeE2rZwMC",
+      "preprint": false,
+      "url": "https://doi.org/10.1029/2024JH000542",
+      "topic": "inversion",
+      "code": "https://github.com/liufeng2317/ADFWI"
+    },
+    {
+      "title": "Fast information streaming handler (fish): A unified seismic neural network for single station real-time earthquake early warning",
+      "authors": "T Zhang, F Liu, Y Yuan, R Su, W Ouyang, L Bai",
+      "venue": "arXiv preprint arXiv:2408.06629",
+      "year": 2024,
+      "citations": 7,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:IjCSPb-OGe4C",
+      "preprint": true,
+      "url": "https://arxiv.org/abs/2408.06629",
+      "topic": "monitoring"
+    },
+    {
+      "title": "Multimodal surface wave inversion with automatic differentiation",
+      "authors": "F Liu, J Li, L Fu, L Lu",
+      "venue": "Geophysical Journal International 238 (1), 290-312",
+      "year": 2024,
+      "citations": 29,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:UeHWp8X0CEIC",
+      "preprint": false,
+      "url": "https://doi.org/10.1093/gji/ggae155",
+      "topic": "inversion",
+      "code": "https://github.com/liufeng2317/ADsurf"
+    },
+    {
+      "title": "Real-time microseismic monitoring based on deep learning and wireless transmission",
+      "authors": "W YANG, F LIU, F LIU, GY CHEN, JL LI",
+      "venue": "Progress in Geophysics 38 (4), 1656-1672",
+      "year": 2023,
+      "citations": 1,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:qjMakFHDy7sC",
+      "preprint": false,
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:qjMakFHDy7sC",
+      "topic": "monitoring"
+    },
+    {
+      "title": "A real-time AI-assisted seismic monitoring system based on new nodal stations with 4G telemetry and its application in the Yangbi MS 6.4 aftershock monitoring in southwest China",
+      "authors": "J Li, H Yao, B Wang, Y Yang, X Hu, L Zhang, B Ye, J Yang, X Li, F Liu, ...",
+      "venue": "Earthquake Research Advances 2 (2), 100033",
+      "year": 2022,
+      "citations": 32,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:2osOgNQ5qMEC",
+      "preprint": false,
+      "url": "https://doi.org/10.1016/j.eqrea.2021.100033",
+      "topic": "monitoring"
+    }
+  ],
+  "updated": "2026-11-30"
+}

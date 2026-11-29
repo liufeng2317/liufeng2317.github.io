@@ -1,0 +1,38 @@
+# Site settings
+# Page content lives in _data/*.yml — edit those files to update the homepage.
+title       : "Feng Liu (刘烽)"
+description : "Feng Liu — Ph.D. candidate at Shanghai Jiao Tong University working on seismic monitoring, large-earthquake interpretation and seismological inversion."
+url         : "https://liufeng2317.github.io"
+baseurl     : ""
+lang        : "en"
+
+# Search engine verification
+google_site_verification : b_BbOIt7d513ZXYDw-YRMicO6O5tthYiouqWDdWjGTU
+bing_site_verification   : B5AA590E7B9C03956A6F7DEC0F776211
+baidu_site_verification  : code-ZxFK3f4pfb
+
+markdown  : kramdown
+timezone  : Asia/Shanghai
+permalink : pretty
+
+plugins:
+  - jekyll-sitemap
+  - jekyll-redirect-from
+
+# Google Scholar sync (scripts/sync_scholar.py, run daily by GitHub Actions)
+scholar:
+  user: wxjA8poAAAAJ
+  me: ["F Liu", "F LIU"]   # how your name appears on Scholar; highlighted in the list
+  exclude: []              # titles to hide from the list (a distinctive fragment is enough)
+  topics:                  # first match wins, checked against title + venue (lowercase)
+    inversion: [invers, waveform, dispersion]
+    monitoring: [monitoring, early warning, shear-wave, earthquake, seismolog]
+  default_topic: ai
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - push.sh
+  - scripts
+  - vendor
