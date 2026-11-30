@@ -210,7 +210,7 @@
     let lp1 = 0, lp2 = 0, excite = 0;
     let events = [], markers = [];
     let colors = {};
-    let running = false, visible = true, lastUser = -Infinity, nextAuto = 0, readoutTimer = 0;
+    let running = false, visible = true, lastUser = -Infinity, nextAuto = 0, readoutTimer = 0, eventId = 0;
 
     const readColors = () => {
       colors = { trace: cssVar('--trace'), grid: cssVar('--grid'), accent: cssVar('--accent'), muted: cssVar('--muted'), bg: cssVar('--bg') };
@@ -246,11 +246,13 @@
     function quake(mag, fromUser) {
       const sp = Math.round(30 + rand() * 60);   // S–P time in samples
       const A = 0.22 * Math.pow(1.85, mag - 2.5);
+      // Markers are the known injection times of this synthetic event's phases, not detections.
+      const id = eventId++;
       events.push({ k0: k, sp, A, ph: [rand() * TAU, rand() * TAU, rand() * TAU, rand() * TAU] });
-      markers.push({ k: k, label: 'P' }, { k: k + sp, label: 'S' });
+      markers.push({ k: k, label: 'P', id }, { k: k + sp, label: 'S', id });
       const spSec = sp * DT;
       if (readout) {
-        readout.textContent = `${fromUser ? 'event' : 'auto-detected'} · M${mag.toFixed(1)} · S−P ${spSec.toFixed(1)} s · Δ≈${Math.round(8 * spSec)} km`;
+        readout.textContent = `${fromUser ? 'your quake' : 'synthetic event'} · M${mag.toFixed(1)} · S−P ${spSec.toFixed(1)} s · Δ≈${Math.round(8 * spSec)} km`;
         readout.classList.add('is-event');
         clearTimeout(readoutTimer);
         readoutTimer = setTimeout(() => {
@@ -310,15 +312,26 @@
       ctx.font = '500 10.5px "JetBrains Mono", ui-monospace, monospace';
       ctx.textAlign = 'center';
       markers = markers.filter((m) => penX - (k - m.k) * STEP > -20);
+      const pairs = {};
       for (const m of markers) {
         if (m.k > k) continue;
         const x = penX - (k - m.k) * STEP;
+        (pairs[m.id] = pairs[m.id] || {})[m.label] = x;
         ctx.strokeStyle = colors.accent;
         ctx.globalAlpha = 0.65;
-        ctx.beginPath(); ctx.moveTo(x, 14); ctx.lineTo(x, H - 6); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x, 28); ctx.lineTo(x, H - 6); ctx.stroke();
         ctx.globalAlpha = 1;
         ctx.fillStyle = colors.accent;
         ctx.fillText(m.label, x, 10);
+      }
+      // Bracket joining each event's P and S, staggered so overlapping events stay readable.
+      for (const [id, pr] of Object.entries(pairs)) {
+        if (pr.P === undefined || pr.S === undefined) continue;
+        const y = 17 + (id % 2) * 6;
+        ctx.strokeStyle = colors.accent;
+        ctx.globalAlpha = 0.55;
+        ctx.beginPath(); ctx.moveTo(pr.P, y + 3); ctx.lineTo(pr.P, y); ctx.lineTo(pr.S, y); ctx.lineTo(pr.S, y + 3); ctx.stroke();
+        ctx.globalAlpha = 1;
       }
 
       // the trace
@@ -358,7 +371,9 @@
       if (!running) return;
       buf[head] = nextSample();
       head = (head + 1) % N;
-      if (now > nextAuto && now - lastUser > 9000) {
+      // Automatic events wait until the previous one's coda has died down, so they never overlap.
+      const quiet = events.every((ev) => k - ev.k0 > ev.sp + 220);
+      if (now > nextAuto && now - lastUser > 9000 && quiet) {
         quake(2 + rand() * 1.6, false);
         nextAuto = now + 9000 + rand() * 7000;
       }
