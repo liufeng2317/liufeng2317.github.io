@@ -189,14 +189,36 @@ def arrow(x1, y, x2, color=INK):
     return f'<path d="M{x1},{y} L{x2},{y}" stroke="{color}" stroke-width="2.4"/><path d="M{x2},{y} l-12,-7 v14 z" fill="{color}"/>'
 
 
-def loop_back(x_from, y_from, x_to, y_to, ly, label, label_w):
-    """Dashed accent path down from (x_from, y_from), across at ly, up to an arrowhead at (x_to, y_to); gap for the label."""
-    mid = (x_from + x_to) / 2
-    d = f'stroke="{ACCENT}" stroke-width="2.4" stroke-dasharray="9 6" fill="none"'
-    s = f'<path d="M{x_from},{y_from} V{ly} H{mid + label_w / 2 + 14}" {d}/>'
-    s += f'<path d="M{mid - label_w / 2 - 14},{ly} H{x_to} V{y_to + 12}" {d}/>'
-    s += f'<path d="M{x_to},{y_to} l-7,12 h14 z" fill="{ACCENT}"/>'
-    s += f'<text class="m" x="{mid}" y="{ly + 6}" font-size="18" text-anchor="middle" style="fill:{ACCENT}">{label}</text>'
+def ad_chip(cx, cy, label):
+    """Badge on the gradient loop: a tiny computational graph (forward black, backward red) plus a label."""
+    w, h = 132 + len(label) * 12.3, 58
+    x, y = cx - w / 2, cy - h / 2
+    s = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{h / 2}" fill="{BG}" stroke="{ACCENT}" stroke-width="2"/>'
+    gx, gy = x + 26, cy
+    nodes = [(gx, gy), (gx + 30, gy - 13), (gx + 30, gy + 13), (gx + 60, gy)]
+    for a, b in ((0, 1), (0, 2), (1, 3), (2, 3)):
+        (x1, y1), (x2, y2) = nodes[a], nodes[b]
+        s += f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{INK}" stroke-width="1.6"/>'
+    s += f'<path d="M{gx + 60},{gy + 6} Q{gx + 30},{gy + 30} {gx},{gy + 6}" fill="none" stroke="{ACCENT}" stroke-width="1.6" stroke-dasharray="3 3"/>'
+    s += f'<path d="M{gx},{gy + 6} l7,3 l-2,-7 z" fill="{ACCENT}"/>'
+    s += "".join(f'<circle cx="{nx}" cy="{ny}" r="5" fill="{BG}" stroke="{INK}" stroke-width="1.6"/>' for nx, ny in nodes)
+    s += f'<text class="m" x="{gx + 84}" y="{cy + 7}" font-size="19" style="fill:{ACCENT};font-weight:500">{label}</text>'
+    return s
+
+
+def misfit_card(cx, cy):
+    """Small card with a decreasing loss curve, showing the inversion converges."""
+    w, h = 230, 110
+    x, y = cx - w / 2, cy - h / 2
+    s = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="{BG}" stroke="{ACCENT}" stroke-width="2"/>'
+    s += f'<text class="m" x="{x + 16}" y="{y + 26}" font-size="15" style="fill:{ACCENT}">MISFIT L</text>'
+    s += f'<text class="m" x="{x + w - 16}" y="{y + 26}" font-size="13" text-anchor="end">ITERATION →</text>'
+    ax, ay, aw, ah = x + 18, y + 38, w - 36, h - 52
+    s += f'<path d="M{ax},{ay} V{ay + ah} H{ax + aw}" fill="none" stroke="{LINE}" stroke-width="1.5"/>'
+    rng = random.Random(5)
+    pts = [(ax + 4 + i / 30 * (aw - 8), ay + ah - 4 - (.06 + .9 * math.exp(-i / 5.5) + .03 * rng.random()) * (ah - 8)) for i in range(31)]
+    s += f'<path d="{path(pts)}" fill="none" stroke="{ACCENT}" stroke-width="2.2"/>'
+    s += f'<circle cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="3.5" fill="{ACCENT}"/>'
     return s
 
 
@@ -239,6 +261,21 @@ def adfwi():
     s += '</g>'
     s += "".join(f'<path d="M{x1 + 18 + i * (pw - 36) / 13:.1f},{top + 4} l-6,-0 l6,10 l6,-10 z" fill="{INK}" fill-opacity=".55"/>' for i in range(14))
     s += f'<path d="M{sx},{sy - 9} l3,6 6,1 -4.5,4.5 1,6.5 -5.5,-3 -5.5,3 1,-6.5 -4.5,-4.5 6,-1 z" fill="{ACCENT}"/>'
+    sy0 = top + ph - 74
+    s += f'<rect x="{x1 + .75}" y="{sy0}" width="{pw - 1.5}" height="{top + ph - sy0 - .75}" fill="{BG}"/>'
+    s += f'<line x1="{x1}" y1="{sy0}" x2="{x1 + pw}" y2="{sy0}" stroke="{LINE}" stroke-width="1.5"/>'
+    labels = ["u₀", "u₁", "u₂", "…", "uₙ"]
+    ux = [x1 + 44 + k * (pw - 88) / 4 for k in range(5)]
+    uy = sy0 + 30
+    for k in range(4):
+        s += f'<line x1="{ux[k] + 15}" y1="{uy}" x2="{ux[k + 1] - 19}" y2="{uy}" stroke="{INK}" stroke-width="1.6"/><path d="M{ux[k + 1] - 15},{uy} l-8,-4.5 v9 z" fill="{INK}"/>'
+        s += f'<path d="M{ux[k + 1] - 6},{uy + 14} Q{(ux[k] + ux[k + 1]) / 2},{uy + 34} {ux[k] + 6},{uy + 14}" fill="none" stroke="{ACCENT}" stroke-width="1.5" stroke-dasharray="3 3"/>'
+    for k, lab in enumerate(labels):
+        if lab == "…":
+            s += f'<text class="m" x="{ux[k]}" y="{uy + 6}" font-size="18" text-anchor="middle" style="fill:{INK}">…</text>'
+        else:
+            s += f'<circle cx="{ux[k]}" cy="{uy}" r="15" fill="{BG}" stroke="{INK}" stroke-width="1.6"/>'
+            s += f'<text class="m" x="{ux[k]}" y="{uy + 5}" font-size="14" text-anchor="middle" style="fill:{INK};letter-spacing:0">{lab}</text>'
     # 3) shot gather: left observed, right synthetic
     x2 = xs[2]; ntr, nt = 26, 160
     s += f'<text class="m" x="{x2}" y="{top - 24}" font-size="17">OBSERVED | SYNTHETIC</text>'
@@ -261,10 +298,11 @@ def adfwi():
     # forward arrows and the AD gradient loop back to the model
     s += arrow(xs[0] + pw + 14, top + ph / 2, xs[1] - 14) + arrow(xs[1] + pw + 14, top + ph / 2, xs[2] - 14)
     ly = top + ph + 105
-    s += f'<path d="M{x2 + pw / 2},{top + ph + 12} V{ly - 20}" stroke="{ACCENT}" stroke-width="2.4" stroke-dasharray="9 6"/>'
-    s += f'<rect x="{x2 + pw / 2 - 74}" y="{ly - 20}" width="148" height="40" rx="20" fill="{BG}" stroke="{ACCENT}" stroke-width="2"/>'
-    s += f'<text class="m" x="{x2 + pw / 2}" y="{ly + 6}" font-size="17" text-anchor="middle" style="fill:{ACCENT}">MISFIT L</text>'
-    s += loop_back(x2 + pw / 2 - 74, ly, x0 + pw / 2, top + ph + 12, ly, "GRADIENT ∂L/∂m · AUTOMATIC DIFFERENTIATION", 560)
+    s += f'<path d="M{x2 + pw / 2},{top + ph + 12} V{ly - 55}" stroke="{ACCENT}" stroke-width="2.4" stroke-dasharray="9 6"/>'
+    s += f'<path d="M{x2 + pw / 2 - 115},{ly} H{x0 + pw / 2} V{top + ph + 24}" fill="none" stroke="{ACCENT}" stroke-width="2.4" stroke-dasharray="9 6"/>'
+    s += f'<path d="M{x0 + pw / 2},{top + ph + 12} l-7,12 h14 z" fill="{ACCENT}"/>'
+    s += misfit_card(x2 + pw / 2, ly)
+    s += ad_chip((x0 + pw / 2 + x2 + pw / 2 - 115) / 2, ly, "∇ AUTOGRAD · ∂L/∂m")
     return s + "</svg>"
 
 
@@ -324,7 +362,12 @@ def adsurf():
     # arrows
     s += arrow(cx + cw + 16, top + ph / 2, mx - 44) + arrow(mx + mw + 16, top + ph / 2, px - 40)
     ly = top + ph + 105
-    s += loop_back(mx + mw - 60, top + ph + 12, cx + cw / 2, top + ph + 12, ly, "∂L/∂(h, Vs) · AUTOMATIC DIFFERENTIATION", 530)
+    mxc = mx + mw - 80
+    s += f'<path d="M{mxc},{top + ph + 12} V{ly - 55}" stroke="{ACCENT}" stroke-width="2.4" stroke-dasharray="9 6"/>'
+    s += f'<path d="M{mxc - 115},{ly} H{cx + cw / 2} V{top + ph + 24}" fill="none" stroke="{ACCENT}" stroke-width="2.4" stroke-dasharray="9 6"/>'
+    s += f'<path d="M{cx + cw / 2},{top + ph + 12} l-7,12 h14 z" fill="{ACCENT}"/>'
+    s += misfit_card(mxc, ly)
+    s += ad_chip((cx + cw / 2 + mxc - 115) / 2, ly, "∇ AUTOGRAD · ∂L/∂(h, Vs)")
     return s + "</svg>"
 
 

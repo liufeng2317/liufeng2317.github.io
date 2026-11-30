@@ -163,6 +163,7 @@ redirect_from:
             <article class="paper reveal">
               <a class="paper__cover" href="{{ pub.url }}" target="_blank" rel="noopener" tabindex="-1">
                 <img src="{{ pub.cover | relative_url }}" alt="Overview figure for {{ pub.title }}" loading="lazy">
+                {%- if pub.badge %}<span class="paper__badge">{{ pub.badge }}</span>{% endif %}
               </a>
               <div class="paper__body">
                 <div class="paper__main">

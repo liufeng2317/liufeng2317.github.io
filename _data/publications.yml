@@ -6,6 +6,7 @@
 # link or a specific topic.
 #
 #   featured: true + cover:  also show it as a large card with its figure
+#   badge:                   optional label pinned to the card's figure
 #   topic: inversion | monitoring | ai
 #   "Liu, F." in `authors` is highlighted automatically.
 - title: "OpenSWI: A Massive-Scale Benchmark Dataset for Surface Wave Dispersion Curve Inversion"
@@ -60,6 +61,7 @@
   topic: inversion
   featured: true
   cover: images/papers/adfwi.png
+  badge: ∇ Automatic differentiation
   highlights:
     - "**ADFWI** — a PyTorch full-waveform inversion framework built on automatic differentiation."
     - "**Multi-physics** — acoustic, elastic and anisotropic wave propagation."
@@ -85,6 +87,7 @@
   topic: inversion
   featured: true
   cover: images/papers/adsurf.png
+  badge: ∇ Automatic differentiation
   highlights:
     - "**ADsurf** — a PyTorch framework for multimodal surface-wave inversion via automatic differentiation."
     - "**High-performance** — GPU-optimized with parallel computing support."
