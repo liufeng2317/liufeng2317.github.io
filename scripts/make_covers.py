@@ -371,12 +371,312 @@ def adsurf():
     return s + "</svg>"
 
 
+def raster(x, y, w, h, nx, ny, fn, colors=None):
+    """Grid of rects coloured by fn(u, v) in [0, 1] (u right, v down)."""
+    out = '<g shape-rendering="crispEdges">'
+    for i in range(nx):
+        for j in range(ny):
+            val = fn((i + .5) / nx, (j + .5) / ny)
+            col = colors(val) if colors else ramp(val)
+            out += f'<rect x="{x + i * w / nx:.2f}" y="{y + j * h / ny:.2f}" width="{w / nx + .6:.2f}" height="{h / ny + .6:.2f}" fill="{col}"/>'
+    return out + '</g>'
+
+
+def box(x, y, w, h, label, stroke=INK, fill=BG, size=15, color=INK, rx=12):
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="2"/>'
+            f'<text class="m" x="{x + w / 2}" y="{y + h / 2 + size * .36:.1f}" font-size="{size}" text-anchor="middle" style="fill:{color}">{label}</text>')
+
+
+def link(x1, y1, x2, y2, color=INK, dash=False, head=True, width=2):
+    ang = math.atan2(y2 - y1, x2 - x1)
+    s = f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{color}" stroke-width="{width}"' + (' stroke-dasharray="6 5"' if dash else '') + '/>'
+    if head:
+        a, b = ang + 2.7, ang - 2.7
+        s += f'<path d="M{x2},{y2} L{x2 + 11 * math.cos(a):.1f},{y2 + 11 * math.sin(a):.1f} L{x2 + 11 * math.cos(b):.1f},{y2 + 11 * math.sin(b):.1f} z" fill="{color}"/>'
+    return s
+
+
+def legend(lines):
+    return "".join(f'<text class="m" x="1110" y="{146 + 38 * k}" font-size="17">{t}</text>' for k, t in enumerate(lines))
+
+
+def label(x, y, text):
+    return f'<text class="m" x="{x}" y="{y}" font-size="17">{text}</text>'
+
+
+def velocity_field(seed):
+    def fn(u, v):
+        vv = v + .07 * math.sin(TAU * 1.2 * u + seed)
+        val = .12 + math.floor(vv * 5) / 5 * .8
+        if ((u - .62) / .17) ** 2 + ((v - .68) / .12) ** 2 < 1:
+            val = 1
+        return val
+    return fn
+
+
+def drfwi():
+    s = head("DRFWI", "DEEP REPARAMETERIZATION FOR FULL-WAVEFORM INVERSION")
+    s += legend(["ROBUST TO NOISE · SPARSE ACQUISITION", "BUILT ON ADFWI"])
+    top, ph = 300, 340
+    # latent input z
+    zx, zw = 110, 200
+    s += label(zx, top - 24, "LATENT INPUT z")
+    rng = random.Random(4)
+    noise = [[rng.random() for _ in range(14)] for _ in range(10)]
+    s += raster(zx, top, zw, ph, 10, 14, lambda u, v: noise[int(u * 10)][int(v * 14)], lambda t: f"#{int(235 - 90 * t):02x}{int(230 - 90 * t):02x}{int(220 - 80 * t):02x}")
+    s += f'<rect x="{zx}" y="{top}" width="{zw}" height="{ph}" fill="none" stroke="{LINE}" stroke-width="1.5"/>'
+    # U-Net G_theta
+    nx0 = 400
+    s += label(nx0, top - 24, "NEURAL NETWORK G<tspan font-size=\"13\" dy=\"4\">θ</tspan>")
+    heights = [250, 190, 130, 90, 130, 190, 250]
+    bw, gap = 34, 44
+    cy = top + 150
+    xs = [nx0 + 20 + k * (bw + gap) for k in range(len(heights))]
+    for k in range(3):
+        a, b = xs[k] + bw / 2, xs[-1 - k] + bw / 2
+        yy = cy - heights[k] / 2 - 18 - k * 6
+        s += f'<path d="M{a},{cy - heights[k] / 2} V{yy} H{b} V{cy - heights[k] / 2}" fill="none" stroke="{MUTED}" stroke-width="1.5" stroke-dasharray="5 4"/>'
+    for k, (x, hgt) in enumerate(zip(xs, heights)):
+        s += f'<rect x="{x}" y="{cy - hgt / 2}" width="{bw}" height="{hgt}" rx="6" fill="{BG}" stroke="{ACCENT if k == 3 else INK}" stroke-width="2"/>'
+        if k < len(xs) - 1:
+            s += link(x + bw + 4, cy, xs[k + 1] - 6, cy, MUTED, width=1.6)
+    chips = ["CNN", "U-NET", "MLP", "…"]
+    for k, c in enumerate(chips):
+        s += box(nx0 + 20 + k * 132, top + ph - 44, 112, 40, c, stroke=ACCENT if c == "U-NET" else LINE, color=ACCENT if c == "U-NET" else MUTED, rx=20)
+    s += f'<text class="m" x="{nx0 + 20}" y="{top + ph + 26}" font-size="15">ARCHITECTURE BENCHMARK</text>'
+    # multiparameter outputs (backbone-branch)
+    ox = 1060
+    s += label(ox, top - 24, "m = G(z) · Vp / Vs / ρ")
+    for k, (name, seed) in enumerate((("ρ", 2.0), ("Vs", 1.2), ("Vp", .4))):
+        x, y = ox + (2 - k) * 34, top + (2 - k) * 52
+        s += raster(x, y, 340, 200, 60, 36, velocity_field(seed))
+        s += f'<rect x="{x}" y="{y}" width="340" height="200" fill="none" stroke="{BG}" stroke-width="3"/>'
+        s += f'<text class="t" x="{x + 14}" y="{y + 34}" font-size="30" style="fill:{BG}">{name}</text>'
+    s += link(nx0 + 20 + 6 * (bw + gap) + bw + 10, cy, ox - 14, cy)
+    s += link(zx + zw + 14, cy, nx0 + 6, cy)
+    # gradient loop back to the network weights
+    ly = top + ph + 105
+    mx = ox + 210
+    s += f'<path d="M{mx},{top + ph + 12} V{ly - 55}" stroke="{ACCENT}" stroke-width="2.4" stroke-dasharray="9 6"/>'
+    tx = xs[3] + bw / 2
+    s += f'<path d="M{mx - 115},{ly} H{tx} V{top + ph + 44}" fill="none" stroke="{ACCENT}" stroke-width="2.4" stroke-dasharray="9 6"/>'
+    s += f'<path d="M{tx},{top + ph + 34} l-7,12 h14 z" fill="{ACCENT}"/>'
+    s += misfit_card(mx, ly)
+    s += ad_chip((tx + mx - 115) / 2 + 20, ly, "∇ AUTOGRAD · ∂L/∂θ")
+    return s + "</svg>"
+
+
+def trace():
+    s = head("TRACE", "MULTI-AGENT SYSTEM · AUTONOMOUS PHYSICAL REASONING FOR SEISMOLOGY")
+    s += legend(["104 BENCHMARK TASKS", "RIDGECREST 2019 · SANRIKU 2025–26"])
+    top, ph = 300, 340
+    # continuous waveforms
+    wx, ww = 110, 330
+    s += label(wx, top - 24, "CONTINUOUS WAVEFORMS")
+    s += f'<rect x="{wx}" y="{top}" width="{ww}" height="{ph}" fill="{BG}" stroke="{LINE}" stroke-width="1.5"/>'
+    rng = random.Random(9)
+    events = [(.22, .7), (.48, 1.0), (.62, .5), (.8, .8)]
+    for c, chan in enumerate(("HHZ", "HHN", "HHE")):
+        yc = top + 60 + c * 110
+        s += f'<text class="m" x="{wx + 12}" y="{yc - 30}" font-size="13">{chan}</text>'
+        pts = []
+        for i in range(301):
+            u = i / 300
+            v = .06 * (rng.random() - .5)
+            for t0, a in events:
+                t = (u - t0) * 90
+                if t > 0:
+                    v += a * (.35 if c == 0 else .5) * math.exp(-t / 6) * math.sin(t * (2.1 - .3 * c) + c)
+            pts.append((wx + 10 + u * (ww - 20), yc - math.tanh(v) * 38))
+        s += f'<path d="{path(pts)}" fill="none" stroke="{INK}" stroke-width="1.3"/>'
+    for t0, _ in events:
+        x = wx + 10 + t0 * (ww - 20)
+        s += f'<line x1="{x}" y1="{top + 14}" x2="{x}" y2="{top + ph - 10}" stroke="{ACCENT}" stroke-width="1.2" stroke-opacity=".6"/>'
+    # agent
+    ax, aw = 530, 470
+    s += label(ax, top - 24, "AGENT")
+    s += f'<rect x="{ax}" y="{top}" width="{aw}" height="{ph}" rx="22" fill="#f3f0e8" stroke="{INK}" stroke-width="2"/>'
+    s += box(ax + aw / 2 - 90, top + 26, 180, 50, "PLANNER", stroke=ACCENT, color=ACCENT)
+    tools = ["DETECT", "LOCATE", "ANALYZE"]
+    tx = [ax + 25 + k * 135 for k in range(3)]
+    for k, t in enumerate(tools):
+        s += box(tx[k], top + 140, 110, 50, t)
+        s += link(ax + aw / 2, top + 76, tx[k] + 55, top + 136, MUTED, width=1.6)
+        s += link(tx[k] + 55, top + 190, ax + aw / 2, top + 250, MUTED, width=1.6)
+    s += box(ax + aw / 2 - 100, top + 254, 200, 50, "INTERPRETER")
+    s += f'<path d="M{ax + aw / 2 + 100},{top + 279} C{ax + aw - 10},{top + 279} {ax + aw - 10},{top + 51} {ax + aw / 2 + 92},{top + 51}" fill="none" stroke="{ACCENT}" stroke-width="1.8" stroke-dasharray="6 5"/>'
+    s += f'<path d="M{ax + aw / 2 + 90},{top + 51} l11,-6 v12 z" fill="{ACCENT}"/>'
+    s += f'<text class="m" x="{ax + aw - 26}" y="{top + 118}" font-size="13" text-anchor="end" style="fill:{ACCENT}">REVISE</text>'
+    # seismicity map
+    mx, mw = 1090, 400
+    s += label(mx, top - 24, "SEISMICITY → INTERPRETATION")
+    s += f'<rect x="{mx}" y="{top}" width="{mw}" height="{ph}" fill="{BG}" stroke="{LINE}" stroke-width="1.5"/>'
+    rng = random.Random(12)
+    def tcol(t):
+        a = tuple(int(COOL[k:k + 2], 16) for k in (1, 3, 5)); b = tuple(int(ACCENT[k:k + 2], 16) for k in (1, 3, 5))
+        return "#" + "".join(f"{round(x + (y - x) * t):02x}" for x, y in zip(a, b))
+    faults = [((.18, .2), (.86, .86), .55), ((.3, .74), (.66, .4), .45)]
+    for (x1, y1), (x2, y2), frac in faults:
+        s += f'<line x1="{mx + x1 * mw}" y1="{top + y1 * ph}" x2="{mx + x2 * mw}" y2="{top + y2 * ph}" stroke="{LINE}" stroke-width="2"/>'
+    dots = []
+    for k in range(260):
+        (x1, y1), (x2, y2), _ = faults[0] if rng.random() < .62 else faults[1]
+        t = rng.random()
+        u, v = x1 + (x2 - x1) * t + rng.gauss(0, .018), y1 + (y2 - y1) * t + rng.gauss(0, .018)
+        dots.append((rng.random(), u, v))
+    for when, u, v in sorted(dots):
+        s += f'<circle cx="{mx + u * mw:.1f}" cy="{top + v * ph:.1f}" r="3" fill="{tcol(when)}" fill-opacity=".75"/>'
+    def star(x, y, r):
+        pts = [(x + (r if k % 2 == 0 else r * .45) * math.cos(-math.pi / 2 + k * math.pi / 5), y + (r if k % 2 == 0 else r * .45) * math.sin(-math.pi / 2 + k * math.pi / 5)) for k in range(10)]
+        return f'<path d="{path(pts)} Z" fill="{ACCENT}" stroke="{BG}" stroke-width="2"/>'
+    s += star(mx + .5 * mw, top + .55 * ph, 13) + star(mx + .36 * mw, top + .38 * ph, 18)
+    s += f'<text class="m" x="{mx + .5 * mw + 18}" y="{top + .55 * ph + 22}" font-size="14" style="fill:{INK};paint-order:stroke;stroke:{BG};stroke-width:5;stroke-linejoin:round">Mw 6.4</text>'
+    s += f'<text class="m" x="{mx + .36 * mw - 22}" y="{top + .38 * ph - 22}" font-size="14" style="fill:{INK};paint-order:stroke;stroke:{BG};stroke-width:5;stroke-linejoin:round">Mw 7.1</text>'
+    # arrows
+    s += link(wx + ww + 14, top + ph / 2, ax - 14, top + ph / 2) + link(ax + aw + 14, top + ph / 2, mx - 14, top + ph / 2)
+    # evidence chain
+    cy = top + ph + 100
+    steps = ["OBSERVATIONS", "CATALOG", "ANALYSIS", "INTERPRETATION"]
+    s += f'<text class="m" x="110" y="{cy + 6}" font-size="16" style="fill:{ACCENT}">AUDITABLE EVIDENCE CHAIN</text>'
+    x = 420
+    for k, st in enumerate(steps):
+        w = 60 + len(st) * 12
+        s += f'<rect x="{x}" y="{cy - 22}" width="{w}" height="44" rx="22" fill="{BG}" stroke="{INK}" stroke-width="1.8"/>'
+        s += f'<path d="M{x + 18},{cy} l5,6 l10,-12" fill="none" stroke="{ACCENT}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+        s += f'<text class="m" x="{x + 42}" y="{cy + 6}" font-size="15" style="fill:{INK}">{st}</text>'
+        if k < len(steps) - 1:
+            s += f'<g fill="none" stroke="{MUTED}" stroke-width="2"><rect x="{x + w + 6}" y="{cy - 7}" width="22" height="14" rx="7"/><rect x="{x + w + 22}" y="{cy - 7}" width="22" height="14" rx="7"/></g>'
+        x += w + 50
+    return s + "</svg>"
+
+
+def openearth():
+    s = head("OpenEarth-Agent", "TOOL-CREATING AGENT · OPEN-ENVIRONMENT EARTH OBSERVATION")
+    s += legend(["OPENEARTH-BENCH · 596 CASES", "SEVEN APPLICATION DOMAINS"])
+    top, ph = 300, 340
+    # multi-source data
+    dx = 110
+    s += label(dx, top - 24, "MULTI-SOURCE DATA")
+    land = ["#c9b48a", "#8e917b", "#5f8a6a", "#3f7484", "#e3cda4"]
+    rng = random.Random(3)
+    blocks = [[rng.choice(land) for _ in range(9)] for _ in range(9)]
+    tiles = [("DEM", lambda u, v: .5 + .5 * math.sin(6 * u + 4 * v) * math.cos(5 * v - 2 * u), None),
+             ("SAR", lambda u, v: rng.random(), lambda t: f"#{int(110 + 120 * t):02x}{int(110 + 120 * t):02x}{int(110 + 120 * t):02x}"),
+             ("OPTICAL", lambda u, v: 0, lambda t: None)]
+    for k, (name, fn, col) in enumerate(tiles):
+        x, y = dx + k * 40, top + k * 50
+        if name == "OPTICAL":
+            s += '<g shape-rendering="crispEdges">' + "".join(f'<rect x="{x + i * 26:.1f}" y="{y + j * 26:.1f}" width="26.6" height="26.6" fill="{blocks[i][j]}"/>' for i in range(9) for j in range(9)) + '</g>'
+        elif name == "DEM":
+            s += raster(x, y, 234, 234, 30, 30, fn)
+        else:
+            s += raster(x, y, 234, 234, 40, 40, fn, col)
+        s += f'<rect x="{x}" y="{y}" width="234" height="234" fill="none" stroke="{BG}" stroke-width="3"/>'
+        s += f'<text class="m" x="{x + 10}" y="{y + 24}" font-size="13" style="fill:{INK};font-weight:500;paint-order:stroke;stroke:{BG};stroke-width:5;stroke-linejoin:round">{name}</text>'
+    # agent
+    ax, aw = 530, 470
+    s += label(ax, top - 24, "AGENT")
+    s += f'<rect x="{ax}" y="{top}" width="{aw}" height="{ph}" rx="22" fill="#f3f0e8" stroke="{INK}" stroke-width="2"/>'
+    s += box(ax + 30, top + 30, 150, 50, "PLAN")
+    s += box(ax + aw - 210, top + 30, 180, 50, "CREATE TOOL", stroke=ACCENT, color=ACCENT)
+    s += link(ax + 186, top + 55, ax + aw - 218, top + 55, MUTED, width=1.6)
+    code = ["def new_tool(scene):", "    mask = segment(scene)", "    return area(mask)"]
+    s += f'<rect x="{ax + aw - 270}" y="{top + 98}" width="240" height="90" rx="10" fill="{INK}"/>'
+    for k, line in enumerate(code):
+        s += f'<text class="m" x="{ax + aw - 256}" y="{top + 126 + k * 24}" font-size="13" style="fill:#f3f0e8;letter-spacing:0">{line}</text>'
+    s += f'<text class="m" x="{ax + 30}" y="{top + 228}" font-size="14">TOOLBOX</text>'
+    for k in range(6):
+        s += f'<rect x="{ax + 30 + k * 40}" y="{top + 242}" width="32" height="30" rx="8" fill="{BG}" stroke="{LINE}" stroke-width="1.6"/>'
+    for k in range(3):
+        s += f'<rect x="{ax + 30 + k * 40}" y="{top + 284}" width="32" height="30" rx="8" fill="{ACCENT}" fill-opacity=".14" stroke="{ACCENT}" stroke-width="1.8"/>'
+        s += f'<text class="m" x="{ax + 46 + k * 40}" y="{top + 304}" font-size="16" text-anchor="middle" style="fill:{ACCENT}">+</text>'
+    s += f'<text class="m" x="{ax + 290}" y="{top + 262}" font-size="13">PRE-TRAINED MODELS</text>'
+    s += f'<text class="m" x="{ax + 290}" y="{top + 304}" font-size="13" style="fill:{ACCENT}">CREATED ON DEMAND</text>'
+    s += link(ax + aw - 150, top + 188, ax + 160, top + 280, ACCENT, dash=True, width=1.6)
+    # outputs
+    ox, ow = 1090, 400
+    s += label(ox, top - 24, "OUTPUTS")
+    tw = (ow - 16) / 2; th = (ph - 16) / 2
+    seg = lambda u, v: [.15, .45, .7, .95][(int(u * 5 + 2 * math.sin(v * 4)) + int(v * 3)) % 4]
+    s += raster(ox, top, tw, th, 24, 20, seg)
+    chg = lambda u, v: .9 if ((u - .35) ** 2 + (v - .45) ** 2 < .03 or (u - .72) ** 2 + (v - .7) ** 2 < .02) else .1
+    s += raster(ox + tw + 16, top, tw, th, 24, 20, chg, lambda t: ACCENT if t > .5 else "#d9d3c6")
+    s += raster(ox, top + th + 16, tw, th, 24, 20, lambda u, v: .5 + .45 * math.sin(5 * u) * math.cos(4 * v))
+    s += f'<rect x="{ox + tw + 16}" y="{top + th + 16}" width="{tw}" height="{th}" fill="#e3dccd"/>'
+    for bx, by, bw2, bh2 in ((.12, .2, .25, .22), (.5, .15, .3, .3), (.3, .6, .35, .25)):
+        s += f'<rect x="{ox + tw + 16 + bx * tw:.1f}" y="{top + th + 16 + by * th:.1f}" width="{bw2 * tw:.1f}" height="{bh2 * th:.1f}" fill="none" stroke="{ACCENT}" stroke-width="2.4"/>'
+    s += link(dx + 314 + 14, top + ph / 2, ax - 14, top + ph / 2) + link(ax + aw + 14, top + ph / 2, ox - 14, top + ph / 2)
+    # headline stat
+    cy = top + ph + 110
+    s += f'<text class="t" x="110" y="{cy + 18}" font-size="64">6</text><text class="m" x="156" y="{cy + 14}" font-size="16">PRE-TRAINED MODELS</text>'
+    s += f'<text class="t" x="400" y="{cy + 18}" font-size="56" style="fill:{MUTED}">≈</text>'
+    s += f'<text class="t" x="470" y="{cy + 18}" font-size="64" style="fill:{ACCENT}">104</text><text class="m" x="588" y="{cy + 14}" font-size="16">SPECIALIZED TOOLS</text>'
+    s += f'<text class="m" x="860" y="{cy + 14}" font-size="15">TOOL-CREATING VS TOOL-CALLING AGENTS ON EARTH-BENCH</text>'
+    return s + "</svg>"
+
+
+WEATHER = ["#1f4e60", "#3f7484", "#9fb9b0", "#efe6d2", "#e3b07d", "#d1431a"]
+
+
+def weather_col(t):
+    t = max(0.0, min(1.0, t)) * (len(WEATHER) - 1)
+    i = min(int(t), len(WEATHER) - 2); f = t - i
+    a, b = (tuple(int(c[k:k + 2], 16) for k in (1, 3, 5)) for c in (WEATHER[i], WEATHER[i + 1]))
+    return "#" + "".join(f"{round(x + (y - x) * f):02x}" for x, y in zip(a, b))
+
+
+def wla():
+    s = head("Weather Latent Autoencoder", "PIXEL SPACE → LATENT SPACE · ERA5-LATENT")
+    s += legend(["ICML 2026 · ORAL", "PRESSURE-VARIABLE UNIFIED MODULE"])
+    top, ph = 300, 340
+    field = lambda u, v: .5 + .32 * math.sin(5.5 * u + 2.2 * math.sin(3 * v)) * math.cos(4.2 * v - 1.5 * u) + .18 * math.cos(9 * u * v)
+    # pixel space stack
+    px = 110
+    s += label(px, top - 24, "PIXEL SPACE · LEVELS × VARIABLES")
+    for k in range(3, 0, -1):
+        s += f'<rect x="{px + k * 18}" y="{top + 40 - k * 14}" width="300" height="230" fill="{BG}" stroke="{LINE}" stroke-width="1.6"/>'
+    s += raster(px, top + 40, 300, 230, 60, 46, field, weather_col)
+    s += f'<rect x="{px}" y="{top + 40}" width="300" height="230" fill="none" stroke="{BG}" stroke-width="3"/>'
+    s += f'<text class="m" x="{px}" y="{top + 300}" font-size="14">244.34 TB</text>'
+    # encoder / latent / decoder
+    ex = 476
+    s += f'<path d="M{ex},{top + 40} L{ex + 130},{top + 110} L{ex + 130},{top + 200} L{ex},{top + 270} Z" fill="#f3f0e8" stroke="{INK}" stroke-width="2"/>'
+    s += f'<text class="m" x="{ex + 62}" y="{top + 160}" font-size="14" text-anchor="middle">ENCODER</text>'
+    lx = 680
+    s += label(lx - 10, top - 24, "LATENT")
+    rng = random.Random(8)
+    lat = [[rng.random() for _ in range(8)] for _ in range(8)]
+    s += raster(lx, top + 75, 160, 160, 8, 8, lambda u, v: .15 + .7 * lat[int(u * 8)][int(v * 8)], lambda t: weather_col(t))
+    s += f'<g stroke="{BG}" stroke-width="2">' + "".join(f'<line x1="{lx + k * 20}" y1="{top + 75}" x2="{lx + k * 20}" y2="{top + 235}"/><line x1="{lx}" y1="{top + 75 + k * 20}" x2="{lx + 160}" y2="{top + 75 + k * 20}"/>' for k in range(1, 8)) + '</g>'
+    s += f'<rect x="{lx}" y="{top + 75}" width="160" height="160" fill="none" stroke="{ACCENT}" stroke-width="2.4"/>'
+    s += f'<text class="m" x="{lx + 80}" y="{top + 265}" font-size="14" text-anchor="middle" style="fill:{ACCENT}">UNIFIED</text>'
+    s += f'<text class="m" x="{lx + 80}" y="{top + 300}" font-size="14" text-anchor="middle">0.43 TB</text>'
+    dx = 910
+    s += f'<path d="M{dx},{top + 110} L{dx + 130},{top + 40} L{dx + 130},{top + 270} L{dx},{top + 200} Z" fill="#f3f0e8" stroke="{INK}" stroke-width="2"/>'
+    s += f'<text class="m" x="{dx + 68}" y="{top + 160}" font-size="14" text-anchor="middle">DECODER</text>'
+    rx = 1110
+    s += label(rx, top - 24, "RECONSTRUCTION")
+    s += raster(rx, top + 40, 300, 230, 60, 46, field, weather_col)
+    s += f'<rect x="{rx}" y="{top + 40}" width="300" height="230" fill="none" stroke="{LINE}" stroke-width="1.5"/>'
+    for a, b in ((ex + 140, lx - 14), (lx + 174, dx - 10), (dx + 140, rx - 14)):
+        s += link(a, top + 155, b, top + 155)
+    # headline stat + downstream tasks
+    cy = top + ph + 110
+    s += f'<text class="t" x="110" y="{cy + 18}" font-size="64" style="fill:{MUTED}">244.34 TB</text>'
+    s += f'<text class="t" x="420" y="{cy + 14}" font-size="52" style="fill:{MUTED}">→</text>'
+    s += f'<text class="t" x="490" y="{cy + 18}" font-size="64" style="fill:{ACCENT}">0.43 TB</text>'
+    s += f'<text class="m" x="760" y="{cy + 2}" font-size="15">FULL ERA5 → ERA5-LATENT</text>'
+    s += f'<text class="m" x="760" y="{cy + 30}" font-size="15">DOWNSTREAM TASKS RUN IN LATENT SPACE</text>'
+    return s + "</svg>"
+
+
 def main():
     from playwright.sync_api import sync_playwright
     with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": W, "height": H})
-        for name, draw in (("adfwi", adfwi), ("adsurf", adsurf), ("openswi", openswi), ("dispformer", dispformer)):
+        for name, draw in (("adfwi", adfwi), ("adsurf", adsurf), ("openswi", openswi), ("dispformer", dispformer),
+                           ("drfwi", drfwi), ("trace", trace), ("openearth", openearth), ("wla", wla)):
             svg = pathlib.Path(tmp) / f"{name}.svg"
             svg.write_text(draw())
             page.goto(svg.as_uri())

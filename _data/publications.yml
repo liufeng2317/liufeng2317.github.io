@@ -8,6 +8,7 @@
 #
 #   featured: true + cover:  also show it in the carousel (short: name on its tab)
 #   badge:                   optional label pinned to the card's figure
+#   links:                   extra buttons next to Paper / Code (icon: globe | paper | database)
 #   summary, tags:           short paragraph and keyword chips shown on the card
 #   topic: inversion | monitoring | ai
 #   "Liu, F." in `authors` is highlighted automatically.
@@ -55,6 +56,25 @@
     data from the Great Plains, Long Beach and Tongzhou.
   tags: ["Exact AD gradients", "Multimodal", "Batched on GPU", "Uncertainty", "Ambient-noise data"]
 
+- title: "Deep Reparameterization for Full Waveform Inversion: Architecture Benchmarking, Robust Inversion, and Multiphysics Extension"
+  short: DRFWI
+  authors: Liu, F., Li, Y.-X., Su, R., Huang, J.-P., & Bai, L.
+  year: 2026
+  venue: Petroleum Science
+  venue_short: Pet. Sci.
+  url: "https://doi.org/10.1016/j.petsci.2025.12.027"
+  code: "https://github.com/liufeng2317/ADFWI/tree/bv1.1/examples/DR-FWI"
+  topic: inversion
+  featured: true
+  cover: images/papers/drfwi.png
+  summary: >-
+    Deep reparameterization represents the subsurface model with a neural network, so the network itself
+    acts as a learned prior for full-waveform inversion. This study benchmarks CNN, U-Net, MLP and
+    related architectures as reparameterizations, tests how robust the inversion is to noise and sparse
+    acquisition, and extends the idea to multiparameter inversion with a backbone–branch network that
+    reduces cross-parameter interference. The implementation ships with ADFWI.
+  tags: ["Deep priors", "Architecture benchmark", "Noise · sparse acquisition", "Multiparameter", "Built on ADFWI"]
+
 - title: "DispFormer: A Pretrained Transformer Incorporating Physical Constraints for Dispersion Curve Inversion"
   short: DispFormer
   authors: Liu, F., Deng, B., Su, R., Bai, L., & Ouyang, W.
@@ -94,6 +114,67 @@
     fundamental-mode phase and group dispersion curves, plus an AI-ready real-world set for testing
     generalization. The dataset and toolbox are openly released.
   tags: ["22 M shallow pairs", "1.26 M deep pairs", "Real-world test set", "SWIDP toolbox", "CC BY 4.0"]
+
+- title: "TRACE: A Multi-Agent System for Autonomous Physical Reasoning for Seismology"
+  short: TRACE
+  authors: Liu, F., Cui, X., Xu, J., Wang, X., Guo, Z., Wang, J., Mousavi, S. M., Gu, X., Chen, H., Fei, B., Fang, L., Ling, F., Li, Z., & Bai, L.
+  year: 2026
+  venue: arXiv
+  venue_short: arXiv
+  preprint: true
+  url: "https://arxiv.org/abs/2603.21152"
+  links:
+    - { label: Materials, icon: globe, url: "https://liufeng2317.github.io/TRACE-review-materials/" }
+  featured: true
+  cover: images/papers/trace.png
+  summary: >-
+    Modern seismic networks resolve earthquake sequences in unprecedented detail, yet explaining how
+    large earthquakes emerge from evolving fault systems remains difficult. TRACE is a seismology-guided
+    AI agent that plans and executes workflows while keeping auditable evidence chains from observations
+    to physical interpretation. Across 104 benchmark tasks it built a high-resolution catalog of the
+    2019 Ridgecrest sequence and recovered the delayed cascade between the Mw 6.4 and 7.1 events, and it
+    developed a testable interpretation of the 2025–2026 Sanriku sequence.
+  tags: ["Multi-agent", "Auditable evidence chains", "104 benchmark tasks", "Ridgecrest 2019", "Sanriku 2025–26"]
+
+- title: "OpenEarth-Agent: From Tool Calling to Tool Creation for Open-Environment Earth Observation"
+  short: OpenEarth-Agent
+  authors: Zhao, S.*, Liu, F.*, Zhang, X., Chen, H., Gu, X., Jiang, Z., Ling, F., Fei, B., Zhang, W., Wang, J., Xuan, W., Xiao, P., Yokoya, N., & Bai, L.
+  year: 2026
+  venue: arXiv
+  venue_short: arXiv
+  preprint: true
+  url: "https://arxiv.org/abs/2603.22148"
+  code: "https://github.com/walking-shadow/OpenEarth-Agent"
+  repo: walking-shadow/OpenEarth-Agent
+  topic: ai
+  featured: true
+  cover: images/papers/openearth.png
+  summary: >-
+    Existing remote-sensing agents call a fixed set of predefined tools, which confines them to closed
+    environments. OpenEarth-Agent instead plans workflows adaptively and creates its own tools, so it
+    generalizes to unseen data and tasks across the full Earth-observation pipeline. On the new
+    OpenEarth-Bench (596 real-world cases in seven domains) it masters full-pipeline tasks, and with
+    only 6 pre-trained models it matches tool-calling agents that rely on 104 specialized tools.
+  tags: ["Tool creation", "Earth observation", "OpenEarth-Bench · 596 cases", "Co-first author"]
+
+- title: "Transforming Weather Data from Pixel to Latent Space"
+  short: WLA
+  authors: Zhao, S., Liu, F., Zhang, X., Chen, H., Han, T., Gong, J., Tao, R., Xiao, P., Bai, L., & Ouyang, W.
+  year: 2026
+  venue: ICML 2026 (Oral)
+  venue_short: ICML Oral
+  url: "https://arxiv.org/abs/2503.06623"
+  topic: ai
+  featured: true
+  cover: images/papers/wla.png
+  summary: >-
+    Deep-learning weather models usually work in pixel space, which gives smooth outputs, ties a model
+    to a single set of pressure levels and variables, and costs a lot of storage and compute. The
+    Weather Latent Autoencoder (WLA) maps weather data into a compact latent space with a unified
+    representation across pressure–variable subsets, so downstream tasks run there with sharper, more
+    accurate results. It compresses the full ERA5 archive from 244.34 TB to 0.43 TB as the ERA5-latent
+    dataset.
+  tags: ["Latent autoencoder", "ERA5-latent", "244 TB → 0.43 TB", "Unified pressure–variable representation"]
 
 - title: Self-Reinforced Deep Priors for Reparameterized Full Waveform Inversion
   authors: Zou, G., Li, J., Liu, F., Zheng, X., Xie, J., & Chen, G.

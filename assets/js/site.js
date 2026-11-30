@@ -99,14 +99,18 @@
       });
       if (count) count.textContent = pad(i);
     };
+    const step = () => (slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : 1);
+    const nearest = () => Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / step())));
+    const settle = () => { target = null; mark(nearest()); };
     const go = (i) => {
       i = (i + slides.length) % slides.length;  // wrap around at both ends
-      track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: reduceMotion ? 'auto' : 'smooth' });
+      const far = Math.abs(i - current) > 2;     // long jumps (e.g. wrapping) switch instantly
+      track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: reduceMotion || far ? 'instant' : 'smooth' });
       mark(i);
       // Ignore intermediate positions while the smooth scroll passes other slides.
       target = i;
       clearTimeout(targetTimer);
-      targetTimer = setTimeout(() => { target = null; }, 900);
+      targetTimer = setTimeout(settle, 1600);
     };
     tabs.forEach((t) => t.addEventListener('click', () => go(Number(t.dataset.index))));
     document.querySelectorAll('.carousel__btn').forEach((b) => b.addEventListener('click', () => go(current + Number(b.dataset.step))));
@@ -125,8 +129,7 @@
       ticking = true;
       requestAnimationFrame(() => {
         ticking = false;
-        const step = slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : 1;
-        const i = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / step)));
+        const i = nearest();
         if (target !== null) {
           if (i !== target) return;
           target = null;
@@ -134,6 +137,7 @@
         mark(i);
       });
     }, { passive: true });
+    track.addEventListener('scrollend', () => { clearTimeout(targetTimer); settle(); });
   }
 
   /* ---------- GitHub stars ---------- */

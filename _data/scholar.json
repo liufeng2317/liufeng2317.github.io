@@ -115,7 +115,8 @@
       "url": "https://arxiv.org/abs/2603.22148",
       "journal": "arXiv",
       "date": "2026.03",
-      "topic": "ai"
+      "topic": "ai",
+      "code": "https://github.com/walking-shadow/OpenEarth-Agent"
     },
     {
       "title": "Trace: A multi-agent system for autonomous physical reasoning for seismology",
@@ -155,7 +156,7 @@
       "preprint": false,
       "crossref": true,
       "date": "2026",
-      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:9ZlFYXVOiuMC",
+      "url": "https://arxiv.org/abs/2503.06623",
       "topic": "ai"
     },
     {
@@ -184,7 +185,8 @@
       "journal": "Petroleum Science",
       "date": "2026.04",
       "url": "https://doi.org/10.1016/j.petsci.2025.12.027",
-      "topic": "inversion"
+      "topic": "inversion",
+      "code": "https://github.com/liufeng2317/ADFWI/tree/bv1.1/examples/DR-FWI"
     },
     {
       "title": "Probing scientific general intelligence of llms with scientist-aligned workflows",

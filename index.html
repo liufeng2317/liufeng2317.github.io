@@ -192,6 +192,9 @@ redirect_from:
                     {%- if pub.code %}
                     <a class="btn" href="{{ pub.code }}" target="_blank" rel="noopener">{% include icon.html name="github" %}Code<span class="stars" data-repo="{{ pub.repo }}"></span></a>
                     {%- endif %}
+                    {%- for l in pub.links %}
+                    <a class="btn" href="{{ l.url }}" target="_blank" rel="noopener">{% include icon.html name=l.icon %}{{ l.label }}</a>
+                    {%- endfor %}
                   </p>
                 </div>
                 {%- if pub.summary %}
