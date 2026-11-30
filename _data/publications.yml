@@ -1,15 +1,71 @@
-# Hand-curated paper metadata. Newest first.
+# Hand-curated paper metadata.
+# Featured papers come first, in carousel order (the first one is shown by default).
 #
 # The "All publications" list is synced from Google Scholar into _data/scholar.json
 # (scripts/sync_scholar.py). Entries here are matched to Scholar by title and
 # override its links and topic, so add a paper here to give it a DOI link, a code
 # link or a specific topic.
 #
-#   featured: true + cover:  also show it as a large card with its figure
+#   featured: true + cover:  also show it in the carousel (short: name on its tab)
 #   badge:                   optional label pinned to the card's figure
 #   topic: inversion | monitoring | ai
 #   "Liu, F." in `authors` is highlighted automatically.
+- title: Automatic Differentiation-Based Full Waveform Inversion With Flexible Workflows
+  short: ADFWI
+  authors: Liu, F., Li, H., Zou, G., & Li, J.
+  year: 2025
+  venue: "Journal of Geophysical Research: Machine Learning and Computation"
+  venue_short: JGR M&C
+  url: https://doi.org/10.1029/2024JH000542
+  code: https://github.com/liufeng2317/ADFWI
+  repo: liufeng2317/ADFWI
+  topic: inversion
+  featured: true
+  cover: images/papers/adfwi.png
+  badge: ∇ Automatic differentiation
+  highlights:
+    - "**ADFWI** — a PyTorch full-waveform inversion framework built on automatic differentiation."
+    - "**Multi-physics** — acoustic, elastic and anisotropic wave propagation."
+    - "**Multi-workflow** — mix-and-match misfits, regularizations and optimizers."
+    - "**Multi-platform** — CPU and GPU with parallel computing support."
+
+- title: Multimodal Surface Wave Inversion with Automatic Differentiation
+  short: ADsurf
+  authors: Liu, F., Li, J., Fu, L., & Lu, L.
+  year: 2024
+  venue: Geophysical Journal International
+  venue_short: GJI
+  url: https://doi.org/10.1093/gji/ggae155
+  code: https://github.com/liufeng2317/ADsurf
+  repo: liufeng2317/ADsurf
+  topic: inversion
+  featured: true
+  cover: images/papers/adsurf.png
+  badge: ∇ Automatic differentiation
+  highlights:
+    - "**ADsurf** — a PyTorch framework for multimodal surface-wave inversion via automatic differentiation."
+    - "**High-performance** — GPU-optimized with parallel computing support."
+    - "**Uncertainty quantification** — uncertainty estimates for inversion results."
+
+- title: "DispFormer: A Pretrained Transformer Incorporating Physical Constraints for Dispersion Curve Inversion"
+  short: DispFormer
+  authors: Liu, F., Deng, B., Su, R., Bai, L., & Ouyang, W.
+  year: 2025
+  venue: "Journal of Geophysical Research: Machine Learning and Computation"
+  venue_short: JGR M&C
+  url: https://doi.org/10.1029/2025JH000648
+  code: https://github.com/liufeng2317/DispFormer
+  repo: liufeng2317/DispFormer
+  topic: inversion
+  featured: true
+  cover: images/papers/dispformer.png
+  highlights:
+    - "**Any-length input** — inverts dispersion data of arbitrary length and period range."
+    - "**Physics-constrained** — physical constraints built into a transformer."
+    - "**Pretrain, then transfer** — pretrained on synthetic data and applied zero-shot or fine-tuned few-shot on real data."
+
 - title: "OpenSWI: A Massive-Scale Benchmark Dataset for Surface Wave Dispersion Curve Inversion"
+  short: OpenSWI
   authors: Liu, F., Zhao, S., Gu, X., Ling, F., Zhuang, P., Li, Y., Su, R., Fang, L., Zhou, L., Huang, J., & Bai, L.
   year: 2026
   venue: Earth System Science Data
@@ -34,40 +90,6 @@
   url: https://doi.org/10.48550/ARXIV.2512.08284
   topic: inversion
 
-- title: "DispFormer: A Pretrained Transformer Incorporating Physical Constraints for Dispersion Curve Inversion"
-  authors: Liu, F., Deng, B., Su, R., Bai, L., & Ouyang, W.
-  year: 2025
-  venue: "Journal of Geophysical Research: Machine Learning and Computation"
-  venue_short: JGR M&C
-  url: https://doi.org/10.1029/2025JH000648
-  code: https://github.com/liufeng2317/DispFormer
-  repo: liufeng2317/DispFormer
-  topic: inversion
-  featured: true
-  cover: images/papers/dispformer.png
-  highlights:
-    - "**Any-length input** — inverts dispersion data of arbitrary length and period range."
-    - "**Physics-constrained** — physical constraints built into a transformer."
-    - "**Pretrain, then transfer** — pretrained on synthetic data and applied zero-shot or fine-tuned few-shot on real data."
-
-- title: Automatic Differentiation-Based Full Waveform Inversion With Flexible Workflows
-  authors: Liu, F., Li, H., Zou, G., & Li, J.
-  year: 2025
-  venue: "Journal of Geophysical Research: Machine Learning and Computation"
-  venue_short: JGR M&C
-  url: https://doi.org/10.1029/2024JH000542
-  code: https://github.com/liufeng2317/ADFWI
-  repo: liufeng2317/ADFWI
-  topic: inversion
-  featured: true
-  cover: images/papers/adfwi.png
-  badge: ∇ Automatic differentiation
-  highlights:
-    - "**ADFWI** — a PyTorch full-waveform inversion framework built on automatic differentiation."
-    - "**Multi-physics** — acoustic, elastic and anisotropic wave propagation."
-    - "**Multi-workflow** — mix-and-match misfits, regularizations and optimizers."
-    - "**Multi-platform** — CPU and GPU with parallel computing support."
-
 - title: "Real-Time Local Shear-Wave Splitting Measurement: Application to the Vicinity of the Baihetan Hydropower Plant"
   authors: Han, X., Li, Z., Liu, F., Li, J., & Yao, H.
   year: 2025
@@ -75,23 +97,6 @@
   venue_short: BSSA
   url: https://doi.org/10.1785/0120240066
   topic: monitoring
-
-- title: Multimodal Surface Wave Inversion with Automatic Differentiation
-  authors: Liu, F., Li, J., Fu, L., & Lu, L.
-  year: 2024
-  venue: Geophysical Journal International
-  venue_short: GJI
-  url: https://doi.org/10.1093/gji/ggae155
-  code: https://github.com/liufeng2317/ADsurf
-  repo: liufeng2317/ADsurf
-  topic: inversion
-  featured: true
-  cover: images/papers/adsurf.png
-  badge: ∇ Automatic differentiation
-  highlights:
-    - "**ADsurf** — a PyTorch framework for multimodal surface-wave inversion via automatic differentiation."
-    - "**High-performance** — GPU-optimized with parallel computing support."
-    - "**Uncertainty quantification** — uncertainty estimates for inversion results."
 
 - title: "A Real-Time AI-Assisted Seismic Monitoring System Based on New Nodal Stations with 4G Telemetry and Its Application in the Yangbi MS 6.4 Aftershock Monitoring in Southwest China"
   authors: Li, J., Yao, H., Wang, B., Yang, Y., Hu, X., Zhang, L., Ye, B., Yang, J., Li, X., Liu, F., Chen, G., Guo, C., & Yang, W.

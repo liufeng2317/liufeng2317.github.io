@@ -158,9 +158,26 @@ redirect_from:
           <h2>Publications</h2>
         </header>
         <div class="section__body">
-          <div class="featured">
+          <div class="carousel reveal" aria-roledescription="carousel" aria-label="Featured publications">
+            <div class="carousel__bar">
+              <div class="carousel__tabs" role="tablist" aria-label="Choose a featured publication">
+                {%- assign n = 0 %}
+                {%- for pub in site.data.publications %}{% if pub.featured %}
+                <button type="button" class="carousel__tab{% if n == 0 %} is-active{% endif %}" role="tab" aria-selected="{% if n == 0 %}true{% else %}false{% endif %}" aria-controls="slide-{{ n }}" data-index="{{ n }}">{{ pub.short | default: pub.venue_short }}</button>
+                {%- assign n = n | plus: 1 %}
+                {%- endif %}{% endfor %}
+              </div>
+              <div class="carousel__nav">
+                <span class="carousel__count" aria-hidden="true"><b>01</b> / {% if n < 10 %}0{% endif %}{{ n }}</span>
+                <button type="button" class="carousel__btn" data-step="-1" aria-label="Previous publication"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <button type="button" class="carousel__btn" data-step="1" aria-label="Next publication"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+            </div>
+            <div class="carousel__track" tabindex="0">
+            {%- assign n = 0 %}
             {%- for pub in site.data.publications %}{% if pub.featured %}
-            <article class="paper reveal">
+            <article class="paper" id="slide-{{ n }}" role="tabpanel" aria-roledescription="slide" aria-label="{{ pub.short | default: pub.venue_short }}">
+              {%- assign n = n | plus: 1 %}
               <a class="paper__cover" href="{{ pub.url }}" target="_blank" rel="noopener" tabindex="-1">
                 <img src="{{ pub.cover | relative_url }}" alt="Overview figure for {{ pub.title }}" loading="lazy">
                 {%- if pub.badge %}<span class="paper__badge">{{ pub.badge }}</span>{% endif %}
@@ -187,6 +204,7 @@ redirect_from:
               </div>
             </article>
             {%- endif %}{% endfor %}
+            </div>
           </div>
 
           {%- assign gs = site.data.scholar %}

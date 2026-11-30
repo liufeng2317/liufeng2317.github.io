@@ -82,6 +82,60 @@
   more?.addEventListener('click', () => { expanded = true; layoutPubs(); });
   layoutPubs();
 
+  /* ---------- featured publications carousel ---------- */
+  const track = document.querySelector('.carousel__track');
+  if (track) {
+    const slides = [...track.querySelectorAll('.paper')];
+    const tabs = [...document.querySelectorAll('.carousel__tab')];
+    const count = document.querySelector('.carousel__count b');
+    let current = 0, target = null, targetTimer = 0;
+    const pad = (i) => String(i + 1).padStart(2, '0');
+    const mark = (i) => {
+      if (i === current) return;
+      current = i;
+      tabs.forEach((t, k) => {
+        t.classList.toggle('is-active', k === i);
+        t.setAttribute('aria-selected', String(k === i));
+      });
+      if (count) count.textContent = pad(i);
+    };
+    const go = (i) => {
+      i = (i + slides.length) % slides.length;  // wrap around at both ends
+      track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: reduceMotion ? 'auto' : 'smooth' });
+      mark(i);
+      // Ignore intermediate positions while the smooth scroll passes other slides.
+      target = i;
+      clearTimeout(targetTimer);
+      targetTimer = setTimeout(() => { target = null; }, 900);
+    };
+    tabs.forEach((t) => t.addEventListener('click', () => go(Number(t.dataset.index))));
+    document.querySelectorAll('.carousel__btn').forEach((b) => b.addEventListener('click', () => go(current + Number(b.dataset.step))));
+    const onKey = (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        go(current + (e.key === 'ArrowRight' ? 1 : -1));
+      }
+    };
+    track.addEventListener('keydown', onKey);
+    tabs.forEach((t) => t.addEventListener('keydown', onKey));
+    // Keep tabs in sync when the track is swiped or scrolled directly.
+    let ticking = false;
+    track.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        const step = slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : 1;
+        const i = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / step)));
+        if (target !== null) {
+          if (i !== target) return;
+          target = null;
+        }
+        mark(i);
+      });
+    }, { passive: true });
+  }
+
   /* ---------- GitHub stars ---------- */
   const starIcon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg>';
   const starEls = document.querySelectorAll('.stars[data-repo]');
