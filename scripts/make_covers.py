@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the schematic cover images for OpenSWI and DispFormer (images/papers/*.png).
+"""Draw the schematic cover images for the featured papers (images/papers/*.png).
 
 The curves are illustrative, not samples from the datasets. SVGs are rendered with
 headless Chromium so the site's self-hosted fonts are used:
@@ -14,6 +14,7 @@ FONTS = (ROOT / "assets" / "fonts").as_uri()
 INK, MUTED, LINE, BG = "#17181b", "#6b6d72", "#dcd6c9", "#fbfaf6"
 ACCENT, COOL, OLIVE = "#d1431a", "#23708a", "#7a6a12"
 W, H = 1600, 900
+TAU = 2 * math.pi
 
 def head(title, subtitle):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
@@ -173,12 +174,166 @@ def dispformer():
     s += f'<line x1="1110" y1="178" x2="1150" y2="178" stroke="{ACCENT}" stroke-width="2.4" stroke-dasharray="7 5"/><text class="m" x="1162" y="184" font-size="17">PREDICTION</text>'
     return s + "</svg>"
 
+RAMP = ["#f2e9d8", "#e3cda4", "#c9a173", "#8e917b", "#3f7484", "#1f4e60"]
+
+
+def ramp(v):
+    """Map v in [0, 1] onto the earth-tone ramp (light = slow, dark = fast)."""
+    v = max(0.0, min(1.0, v)) * (len(RAMP) - 1)
+    i = min(int(v), len(RAMP) - 2); t = v - i
+    a, b = (tuple(int(c[k:k + 2], 16) for k in (1, 3, 5)) for c in (RAMP[i], RAMP[i + 1]))
+    return "#" + "".join(f"{round(x + (y - x) * t):02x}" for x, y in zip(a, b))
+
+
+def arrow(x1, y, x2, color=INK):
+    return f'<path d="M{x1},{y} L{x2},{y}" stroke="{color}" stroke-width="2.4"/><path d="M{x2},{y} l-12,-7 v14 z" fill="{color}"/>'
+
+
+def loop_back(x_from, y_from, x_to, y_to, ly, label, label_w):
+    """Dashed accent path down from (x_from, y_from), across at ly, up to an arrowhead at (x_to, y_to); gap for the label."""
+    mid = (x_from + x_to) / 2
+    d = f'stroke="{ACCENT}" stroke-width="2.4" stroke-dasharray="9 6" fill="none"'
+    s = f'<path d="M{x_from},{y_from} V{ly} H{mid + label_w / 2 + 14}" {d}/>'
+    s += f'<path d="M{mid - label_w / 2 - 14},{ly} H{x_to} V{y_to + 12}" {d}/>'
+    s += f'<path d="M{x_to},{y_to} l-7,12 h14 z" fill="{ACCENT}"/>'
+    s += f'<text class="m" x="{mid}" y="{ly + 6}" font-size="18" text-anchor="middle" style="fill:{ACCENT}">{label}</text>'
+    return s
+
+
+def ricker(t, f=14):
+    a = (math.pi * f * t) ** 2
+    return (1 - 2 * a) * math.exp(-a)
+
+
+def adfwi():
+    s = head("ADFWI", "AUTOMATIC-DIFFERENTIATION FULL-WAVEFORM INVERSION")
+    s += f'<text class="m" x="1110" y="146" font-size="17">ACOUSTIC · ELASTIC · ANISOTROPIC</text>'
+    s += f'<text class="m" x="1110" y="184" font-size="17">PYTORCH · CPU / GPU</text>'
+    top, ph, pw = 300, 340, 380
+    xs = (110, 610, 1110)
+    # 1) velocity model: folded layers + a fast anomaly
+    x0 = xs[0]; nx, nz = 96, 86
+    s += f'<text class="m" x="{x0}" y="{top - 24}" font-size="17">MODEL m = (Vp, Vs, ρ)</text><g shape-rendering="crispEdges">'
+    for i in range(nx):
+        for j in range(nz):
+            x, z = (i + .5) / nx, (j + .5) / nz
+            zz = z + .07 * math.sin(TAU * 1.2 * x + .6)
+            v = .12 + math.floor(zz * 5) / 5 * .8
+            if ((x - .64) / .16) ** 2 + ((z - .7) / .11) ** 2 < 1:
+                v = 1
+            s += f'<rect x="{x0 + i * pw / nx:.2f}" y="{top + j * ph / nz:.2f}" width="{pw / nx + .6:.2f}" height="{ph / nz + .6:.2f}" fill="{ramp(v)}"/>'
+    s += f'</g><rect x="{x0}" y="{top}" width="{pw}" height="{ph}" fill="none" stroke="{LINE}" stroke-width="1.5"/>'
+    # 2) forward modelling: wavefronts and a reflection
+    x1 = xs[1]; sx, sy, iy = x1 + pw / 2, top + 14, top + ph * .62
+    s += f'<text class="m" x="{x1}" y="{top - 24}" font-size="17">FORWARD MODELING</text>'
+    s += f'<clipPath id="wf"><rect x="{x1}" y="{top}" width="{pw}" height="{ph}"/></clipPath>'
+    s += f'<clipPath id="up"><rect x="{x1}" y="{top}" width="{pw}" height="{iy - top}"/></clipPath>'
+    s += f'<rect x="{x1}" y="{top}" width="{pw}" height="{ph}" fill="{BG}" stroke="{LINE}" stroke-width="1.5"/>'
+    s += f'<line x1="{x1}" y1="{iy}" x2="{x1 + pw}" y2="{iy}" stroke="{MUTED}" stroke-width="1.5" stroke-dasharray="6 5"/><g clip-path="url(#wf)">'
+    for k, r in enumerate((60, 110, 160, 210, 260)):
+        col = ACCENT if k % 2 == 0 else COOL
+        s += f'<circle cx="{sx}" cy="{sy}" r="{r}" fill="none" stroke="{col}" stroke-width="2.2" stroke-opacity="{.95 - k * .15:.2f}"/>'
+    s += '</g><g clip-path="url(#up)">'
+    for k, r in enumerate((iy - sy + 60, iy - sy + 110)):
+        s += f'<circle cx="{sx}" cy="{2 * iy - sy}" r="{r}" fill="none" stroke="{INK}" stroke-width="1.6" stroke-opacity="{.45 - k * .15:.2f}" stroke-dasharray="4 4"/>'
+    s += '</g>'
+    s += "".join(f'<path d="M{x1 + 18 + i * (pw - 36) / 13:.1f},{top + 4} l-6,-0 l6,10 l6,-10 z" fill="{INK}" fill-opacity=".55"/>' for i in range(14))
+    s += f'<path d="M{sx},{sy - 9} l3,6 6,1 -4.5,4.5 1,6.5 -5.5,-3 -5.5,3 1,-6.5 -4.5,-4.5 6,-1 z" fill="{ACCENT}"/>'
+    # 3) shot gather: left observed, right synthetic
+    x2 = xs[2]; ntr, nt = 26, 160
+    s += f'<text class="m" x="{x2}" y="{top - 24}" font-size="17">OBSERVED | SYNTHETIC</text>'
+    s += f'<rect x="{x2}" y="{top}" width="{pw}" height="{ph}" fill="{BG}" stroke="{LINE}" stroke-width="1.5"/>'
+    s += f'<line x1="{x2 + pw / 2}" y1="{top}" x2="{x2 + pw / 2}" y2="{top + ph}" stroke="{LINE}" stroke-width="1.5"/>'
+    dx = (pw - 30) / (ntr - 1)
+    for i in range(ntr):
+        off = (i - (ntr - 1) / 2) / ((ntr - 1) / 2)
+        syn = off > 0
+        shift = .025 if syn else 0
+        arrivals = [(abs(off) * .55 + .04, .8)] + [(math.sqrt(t0 ** 2 + (off * .45) ** 2) + shift * (k + 1), a)
+                                                    for k, (t0, a) in enumerate(((.3, .9), (.52, .7), (.76, .55)))]
+        cx = x2 + 15 + i * dx
+        pts = []
+        for j in range(nt + 1):
+            t = j / nt
+            amp = sum(a * ricker(t - ta) for ta, a in arrivals)
+            pts.append((cx + amp * dx * .9, top + 6 + t * (ph - 12)))
+        s += f'<path d="{path(pts)}" fill="none" stroke="{ACCENT if syn else INK}" stroke-width="1.2" stroke-opacity=".85"/>'
+    # forward arrows and the AD gradient loop back to the model
+    s += arrow(xs[0] + pw + 14, top + ph / 2, xs[1] - 14) + arrow(xs[1] + pw + 14, top + ph / 2, xs[2] - 14)
+    ly = top + ph + 105
+    s += f'<path d="M{x2 + pw / 2},{top + ph + 12} V{ly - 20}" stroke="{ACCENT}" stroke-width="2.4" stroke-dasharray="9 6"/>'
+    s += f'<rect x="{x2 + pw / 2 - 74}" y="{ly - 20}" width="148" height="40" rx="20" fill="{BG}" stroke="{ACCENT}" stroke-width="2"/>'
+    s += f'<text class="m" x="{x2 + pw / 2}" y="{ly + 6}" font-size="17" text-anchor="middle" style="fill:{ACCENT}">MISFIT L</text>'
+    s += loop_back(x2 + pw / 2 - 74, ly, x0 + pw / 2, top + ph + 12, ly, "GRADIENT ∂L/∂m · AUTOMATIC DIFFERENTIATION", 560)
+    return s + "</svg>"
+
+
+def adsurf():
+    s = head("ADsurf", "AUTOMATIC-DIFFERENTIATION MULTIMODAL SURFACE-WAVE INVERSION")
+    s += f'<circle cx="1118" cy="140" r="6" fill="{ACCENT}" stroke="{BG}" stroke-width="2"/><text class="m" x="1136" y="146" font-size="17">OBSERVED MULTIMODAL PICKS</text>'
+    s += f'<rect x="1108" y="170" width="22" height="14" fill="{COOL}" fill-opacity=".22"/><text class="m" x="1136" y="184" font-size="17">UNCERTAINTY</text>'
+    top, ph = 300, 340
+    # 1) layered model
+    cx, cw = 110, 230
+    layers = [(.12, .14), (.16, .26), (.18, .4), (.2, .58), (.16, .74), (.18, .9)]
+    s += f'<text class="m" x="{cx}" y="{top - 24}" font-size="17">LAYERED MODEL</text>'
+    y = top
+    sub = "₁₂₃₄₅₆"
+    for k, (h, v) in enumerate(layers):
+        hh = h * ph
+        s += f'<rect x="{cx}" y="{y:.1f}" width="{cw}" height="{hh:.1f}" fill="{ramp(v)}"/>'
+        label = f"h{sub[k]} · Vs{sub[k]}" if k < len(layers) - 1 else f"Vs{sub[k]}  half-space"
+        s += f'<text class="m" x="{cx + 14}" y="{y + hh / 2 + 6:.1f}" font-size="16" style="fill:{INK if v < .6 else BG}">{label}</text>'
+        y += hh
+    s += f'<rect x="{cx}" y="{top}" width="{cw}" height="{ph}" fill="none" stroke="{LINE}" stroke-width="1.5"/>'
+    # 2) determinant map with mode valleys
+    mx, mw, nx, ny = 460, 500, 160, 110
+    modes = [(0, lambda f: .18 + .62 * math.exp(-3.2 * f)),
+             (.22, lambda f: .3 + .7 * math.exp(-3.4 * (f - .22))),
+             (.5, lambda f: .42 + .58 * math.exp(-3.6 * (f - .5)))]
+    s += f'<text class="m" x="{mx}" y="{top - 24}" font-size="17">DETERMINANT |F(c, f)|</text><g shape-rendering="crispEdges">'
+    for i in range(nx):
+        for j in range(ny):
+            f, c = (i + .5) / nx, 1 - (j + .5) / ny
+            d = min((abs(c - m(f)) for f0, m in modes if f >= f0), default=1)
+            s += f'<rect x="{mx + i * mw / nx:.2f}" y="{top + j * ph / ny:.2f}" width="{mw / nx + .6:.2f}" height="{ph / ny + .6:.2f}" fill="{ramp(math.exp(-d / .03) * .95)}"/>'
+    s += '</g>'
+    for f0, m in modes:
+        for k in range(9):
+            f = f0 + .04 + k * (1 - f0 - .08) / 8
+            s += f'<circle cx="{mx + f * mw:.1f}" cy="{top + (1 - m(f)) * ph:.1f}" r="5.5" fill="{ACCENT}" stroke="{BG}" stroke-width="2"/>'
+    s += panel(mx, top, mw, ph, "FREQUENCY", "PHASE VELOCITY")
+    # 3) Vs profile with uncertainty band
+    px, pw = 1110, 380
+    s += f'<text class="m" x="{px}" y="{top - 24}" font-size="17">Vs PROFILE</text>'
+    s += panel(px, top, pw, ph, "Vs", "DEPTH")
+    zs, vs = [0], []
+    for h, v in layers:
+        zs.append(zs[-1] + h); vs.append(v)
+    X = lambda v: px + 20 + v * (pw - 40)
+    Y = lambda z: top + 8 + z * (ph - 16)
+    def steps(dv):
+        pts = []
+        for k, v in enumerate(vs):
+            w = v + dv * (.5 + zs[k])
+            pts += [(X(w), Y(zs[k])), (X(w), Y(zs[k + 1]))]
+        return pts
+    lo, hi = steps(-.06), steps(.06)
+    s += f'<path d="{path(lo + hi[::-1])} Z" fill="{COOL}" fill-opacity=".22" stroke="none"/>'
+    s += f'<path d="{path(steps(0))}" fill="none" stroke="{INK}" stroke-width="2.6"/>'
+    # arrows
+    s += arrow(cx + cw + 16, top + ph / 2, mx - 44) + arrow(mx + mw + 16, top + ph / 2, px - 40)
+    ly = top + ph + 105
+    s += loop_back(mx + mw - 60, top + ph + 12, cx + cw / 2, top + ph + 12, ly, "∂L/∂(h, Vs) · AUTOMATIC DIFFERENTIATION", 530)
+    return s + "</svg>"
+
+
 def main():
     from playwright.sync_api import sync_playwright
     with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": W, "height": H})
-        for name, draw in (("openswi", openswi), ("dispformer", dispformer)):
+        for name, draw in (("adfwi", adfwi), ("adsurf", adsurf), ("openswi", openswi), ("dispformer", dispformer)):
             svg = pathlib.Path(tmp) / f"{name}.svg"
             svg.write_text(draw())
             page.goto(svg.as_uri())

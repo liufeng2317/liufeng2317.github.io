@@ -59,7 +59,7 @@
   repo: liufeng2317/ADFWI
   topic: inversion
   featured: true
-  cover: images/papers/adfwi.jpg
+  cover: images/papers/adfwi.png
   highlights:
     - "**ADFWI** — a PyTorch full-waveform inversion framework built on automatic differentiation."
     - "**Multi-physics** — acoustic, elastic and anisotropic wave propagation."
@@ -84,7 +84,7 @@
   repo: liufeng2317/ADsurf
   topic: inversion
   featured: true
-  cover: images/papers/adsurf.jpg
+  cover: images/papers/adsurf.png
   highlights:
     - "**ADsurf** — a PyTorch framework for multimodal surface-wave inversion via automatic differentiation."
     - "**High-performance** — GPU-optimized with parallel computing support."
