@@ -312,9 +312,16 @@ p { margin: 0; }
   font: 500 11.5px/1 var(--mono); letter-spacing: .04em;
   box-shadow: 0 4px 14px -6px color-mix(in srgb, var(--accent) 70%, transparent);
 }
-.paper__body { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; padding: 26px 30px 28px; }
-.paper__main { display: flex; flex-direction: column; }
-.paper .highlights { padding-left: 28px; border-left: 1px solid var(--line-soft); }
+.paper__body { flex: 1; display: flex; flex-direction: column; padding: 26px 30px 28px; }
+.paper__main, .paper__about { display: contents; }  /* order: header, summary, tags, buttons */
+.paper__summary { order: 1; margin-top: 16px; max-width: 78ch; font-size: 15.5px; line-height: 1.7; color: var(--ink-2); }
+.paper__tags { order: 2; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.paper .actions { order: 3; margin-top: 0; padding-top: 20px; }
+.paper__tags li {
+  font: 500 11px/1 var(--mono); letter-spacing: .03em;
+  padding: 6px 9px; border-radius: 6px;
+  background: var(--line-soft); color: var(--muted);
+}
 .paper__meta { display: flex; align-items: center; gap: 10px; font: 500 12px/1 var(--mono); color: var(--muted); }
 .badge {
   display: inline-block; padding: 5px 8px; border-radius: 6px;
@@ -325,10 +332,6 @@ p { margin: 0; }
 .paper h3 a { text-decoration: none; }
 .authors { margin-top: 8px; font-size: 14px; color: var(--muted); }
 .authors strong { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .2em; }
-.highlights { display: grid; gap: 7px; align-content: start; }
-.highlights li { position: relative; padding-left: 18px; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
-.highlights li::before { content: ""; position: absolute; left: 0; top: .68em; width: 8px; height: 1.5px; background: var(--accent); }
-.highlights strong { color: var(--ink); }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 22px; }
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
@@ -473,8 +476,6 @@ p { margin: 0; }
   .interest h3, .interest p { grid-column: 1; }
   .interest h3 { margin-top: 12px; }
   .paper__cover { aspect-ratio: 16 / 9; }
-  .paper__body { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .paper .highlights { padding-left: 0; border-left: 0; }
   .paper h3 { font-size: 24px; }
 }
 @media (max-width: 720px) {

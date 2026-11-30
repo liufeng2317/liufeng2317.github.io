@@ -77,7 +77,7 @@ def openswi():
     rng = random.Random(7)
     s = head("OpenSWI", "BENCHMARK DATASET · SURFACE-WAVE DISPERSION INVERSION")
     cols = [("Shallow", "~3 km", "22.1 M", "samples", "shallow", ACCENT),
-            ("Deep", "~300 km", "1.27 M", "samples", "deep", COOL),
+            ("Deep", "~300 km", "1.26 M", "samples", "deep", COOL),
             ("Real", "observed", "Long Beach", "+ CSRM", "real", OLIVE)]
     cw, gap, x0, top = 430, 55, 110, 300
     for k, (name, depth, num, unit, kind, col) in enumerate(cols):

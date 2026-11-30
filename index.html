@@ -194,12 +194,15 @@ redirect_from:
                     {%- endif %}
                   </p>
                 </div>
-                {%- if pub.highlights %}
-                <ul class="highlights">
-                  {%- for h in pub.highlights %}
-                  <li>{{ h | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
-                  {%- endfor %}
-                </ul>
+                {%- if pub.summary %}
+                <div class="paper__about">
+                  <p class="paper__summary">{{ pub.summary }}</p>
+                  {%- if pub.tags %}
+                  <ul class="paper__tags">
+                    {%- for t in pub.tags %}<li>{{ t }}</li>{% endfor %}
+                  </ul>
+                  {%- endif %}
+                </div>
                 {%- endif %}
               </div>
             </article>

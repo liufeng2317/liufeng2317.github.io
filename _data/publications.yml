@@ -8,6 +8,7 @@
 #
 #   featured: true + cover:  also show it in the carousel (short: name on its tab)
 #   badge:                   optional label pinned to the card's figure
+#   summary, tags:           short paragraph and keyword chips shown on the card
 #   topic: inversion | monitoring | ai
 #   "Liu, F." in `authors` is highlighted automatically.
 - title: Automatic Differentiation-Based Full Waveform Inversion With Flexible Workflows
@@ -23,11 +24,14 @@
   featured: true
   cover: images/papers/adfwi.png
   badge: ∇ Automatic differentiation
-  highlights:
-    - "**ADFWI** — a PyTorch full-waveform inversion framework built on automatic differentiation."
-    - "**Multi-physics** — acoustic, elastic and anisotropic wave propagation."
-    - "**Multi-workflow** — mix-and-match misfits, regularizations and optimizers."
-    - "**Multi-platform** — CPU and GPU with parallel computing support."
+  summary: >-
+    Full-waveform inversion builds high-resolution subsurface models, but implementing it for new wave
+    equations, misfits or regularizers is laborious. ADFWI is an open-source PyTorch framework that
+    obtains every gradient through automatic differentiation, for media from isotropic acoustic to
+    VTI/HTI elastic. Misfits that are hard to use in classic FWI, such as soft-DTW and the Wasserstein
+    distance, plug in directly, as do neural-network reparameterization and dropout-based uncertainty;
+    mini-batching and checkpointing keep memory in check.
+  tags: ["PyTorch", "Acoustic → VTI/HTI elastic", "Soft-DTW · Wasserstein", "Deep reparameterization", "Synthetic + field data"]
 
 - title: Multimodal Surface Wave Inversion with Automatic Differentiation
   short: ADsurf
@@ -42,10 +46,14 @@
   featured: true
   cover: images/papers/adsurf.png
   badge: ∇ Automatic differentiation
-  highlights:
-    - "**ADsurf** — a PyTorch framework for multimodal surface-wave inversion via automatic differentiation."
-    - "**High-performance** — GPU-optimized with parallel computing support."
-    - "**Uncertainty quantification** — uncertainty estimates for inversion results."
+  summary: >-
+    Gradients for surface-wave dispersion inversion are usually approximated numerically, which can be
+    unstable and slow for complex models and large datasets. ADsurf builds the forward problem as a
+    computational graph in a deep-learning framework and computes exact gradients by automatic
+    differentiation. The speed-up lets many initial models be inverted at once, reducing the risk of
+    local minima and giving uncertainty estimates; it is validated on synthetic data and ambient-noise
+    data from the Great Plains, Long Beach and Tongzhou.
+  tags: ["Exact AD gradients", "Multimodal", "Batched on GPU", "Uncertainty", "Ambient-noise data"]
 
 - title: "DispFormer: A Pretrained Transformer Incorporating Physical Constraints for Dispersion Curve Inversion"
   short: DispFormer
@@ -59,10 +67,13 @@
   topic: inversion
   featured: true
   cover: images/papers/dispformer.png
-  highlights:
-    - "**Any-length input** — inverts dispersion data of arbitrary length and period range."
-    - "**Physics-constrained** — physical constraints built into a transformer."
-    - "**Pretrain, then transfer** — pretrained on synthetic data and applied zero-shot or fine-tuned few-shot on real data."
+  summary: >-
+    Real dispersion data come with varying period ranges, gaps and noise, which trip up most deep-
+    learning inversion methods. DispFormer is a transformer that reads Rayleigh-wave phase and group
+    velocities period by period, so it accepts curves of any length without changing the network, and it
+    is trained with depth-aware physical constraints. Pretrained on a global synthetic dataset, it beats
+    its reference model zero-shot and outperforms global-search methods after few-shot fine-tuning.
+  tags: ["Transformer", "Any-length input", "Depth-aware constraints", "Zero- / few-shot", "Real-data tests"]
 
 - title: "OpenSWI: A Massive-Scale Benchmark Dataset for Surface Wave Dispersion Curve Inversion"
   short: OpenSWI
@@ -76,10 +87,13 @@
   topic: inversion
   featured: true
   cover: images/papers/openswi.png
-  highlights:
-    - "**OpenSWI-shallow** — 1D Vs profiles to ~3 km derived from OpenFWI velocity models, paired with phase and group dispersion curves."
-    - "**OpenSWI-deep** — profiles to ~300 km from global and regional 3D models."
-    - "**OpenSWI-real** — AI-ready observations from Long Beach and the China Seismological Reference Model."
+  summary: >-
+    Deep-learning approaches to dispersion-curve inversion have lacked a large, diverse benchmark. Built
+    with the SWIDP pipeline, OpenSWI provides over 22 million shallow profiles derived from OpenFWI and
+    about 1.26 million deep profiles from 14 global and regional 3-D models, each paired with
+    fundamental-mode phase and group dispersion curves, plus an AI-ready real-world set for testing
+    generalization. The dataset and toolbox are openly released.
+  tags: ["22 M shallow pairs", "1.26 M deep pairs", "Real-world test set", "SWIDP toolbox", "CC BY 4.0"]
 
 - title: Self-Reinforced Deep Priors for Reparameterized Full Waveform Inversion
   authors: Zou, G., Li, J., Liu, F., Zheng, X., Xie, J., & Chen, G.
