@@ -1,7 +1,7 @@
 {
   "profile": "https://scholar.google.com/citations?user=wxjA8poAAAAJ",
   "stats": {
-    "citations": 244,
+    "citations": 247,
     "h_index": 9,
     "i10_index": 9
   },
@@ -219,7 +219,7 @@
       "authors": "F Liu, B Deng, R Su, L Bai, W Ouyang",
       "venue": "Journal of Geophysical Research: Machine Learning and Computation 2 (3 …",
       "year": 2025,
-      "citations": 14,
+      "citations": 15,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:5nxA0vEk-isC",
       "preprint": false,
       "crossref": true,
@@ -263,7 +263,7 @@
       "authors": "F Liu, H Li, G Zou, J Li",
       "venue": "Journal of Geophysical Research: Machine Learning and Computation 2 (1 …",
       "year": 2025,
-      "citations": 44,
+      "citations": 46,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:eQOLeE2rZwMC",
       "preprint": false,
       "crossref": true,
@@ -374,5 +374,5 @@
       "text": "[Spatial-Temporal-Spectral Unified Modeling for Remote Sensing Dense Prediction](https://doi.org/10.1109/tgrs.2026.3735430) was published in *IEEE Transactions on Geoscience and Remote Sensing*."
     }
   ],
-  "updated": "2026-11-30"
+  "updated": "2026-12-05"
 }
