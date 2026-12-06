@@ -1,7 +1,7 @@
 {
   "profile": "https://scholar.google.com/citations?user=wxjA8poAAAAJ",
   "stats": {
-    "citations": 247,
+    "citations": 250,
     "h_index": 9,
     "i10_index": 9
   },
@@ -151,7 +151,7 @@
       "authors": "S Zhao, F Liu, X Zhang, H Chen, T Han, J Gong, R Tao, P Xiao, L Bai, ...",
       "venue": "ICML 2026 (Oral) 306",
       "year": 2026,
-      "citations": 7,
+      "citations": 8,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:9ZlFYXVOiuMC",
       "preprint": false,
       "crossref": true,
@@ -193,7 +193,7 @@
       "authors": "W Xu, Y Zhou, Y Zhou, Q Cao, S Li, J Bu, B Liu, Y Chen, X He, X Zhao, ..., F Liu",
       "venue": "arXiv preprint arXiv:2512.16969",
       "year": 2025,
-      "citations": 20,
+      "citations": 21,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:3fE2CSJIrl8C",
       "preprint": true,
       "url": "https://arxiv.org/abs/2512.16969",
@@ -248,7 +248,7 @@
       "authors": "X Han, Z Li, F Liu, J Li, H Yao",
       "venue": "Bulletin of the Seismological Society of America 115 (2), 505-515",
       "year": 2025,
-      "citations": 3,
+      "citations": 4,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:ufrVoPGSRksC",
       "preprint": false,
       "crossref": true,
@@ -374,5 +374,5 @@
       "text": "[Spatial-Temporal-Spectral Unified Modeling for Remote Sensing Dense Prediction](https://doi.org/10.1109/tgrs.2026.3735430) was published in *IEEE Transactions on Geoscience and Remote Sensing*."
     }
   ],
-  "updated": "2026-12-05"
+  "updated": "2026-12-06"
 }
