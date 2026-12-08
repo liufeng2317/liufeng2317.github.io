@@ -1,7 +1,7 @@
 {
   "profile": "https://scholar.google.com/citations?user=wxjA8poAAAAJ",
   "stats": {
-    "citations": 250,
+    "citations": 253,
     "h_index": 9,
     "i10_index": 9
   },
@@ -65,7 +65,7 @@
       "authors": "W Xinghao, F Liu, R Su, Z Wang, L Fang, L Zhou, L Bai, W Ouyang",
       "venue": "Geophysical Research Letters 53 (8), e2025GL118505",
       "year": 2026,
-      "citations": 22,
+      "citations": 23,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:4TOpqqG69KYC",
       "preprint": false,
       "crossref": true,
@@ -263,7 +263,7 @@
       "authors": "F Liu, H Li, G Zou, J Li",
       "venue": "Journal of Geophysical Research: Machine Learning and Computation 2 (1 …",
       "year": 2025,
-      "citations": 46,
+      "citations": 47,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:eQOLeE2rZwMC",
       "preprint": false,
       "crossref": true,
@@ -292,7 +292,7 @@
       "authors": "F Liu, J Li, L Fu, L Lu",
       "venue": "Geophysical Journal International 238 (1), 290-312",
       "year": 2024,
-      "citations": 29,
+      "citations": 30,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:UeHWp8X0CEIC",
       "preprint": false,
       "crossref": true,
@@ -374,5 +374,5 @@
       "text": "[Spatial-Temporal-Spectral Unified Modeling for Remote Sensing Dense Prediction](https://doi.org/10.1109/tgrs.2026.3735430) was published in *IEEE Transactions on Geoscience and Remote Sensing*."
     }
   ],
-  "updated": "2026-12-06"
+  "updated": "2026-12-08"
 }
