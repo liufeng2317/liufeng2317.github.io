@@ -1,7 +1,7 @@
 {
   "profile": "https://scholar.google.com/citations?user=wxjA8poAAAAJ",
   "stats": {
-    "citations": 253,
+    "citations": 256,
     "h_index": 9,
     "i10_index": 9
   },
@@ -65,7 +65,7 @@
       "authors": "W Xinghao, F Liu, R Su, Z Wang, L Fang, L Zhou, L Bai, W Ouyang",
       "venue": "Geophysical Research Letters 53 (8), e2025GL118505",
       "year": 2026,
-      "citations": 23,
+      "citations": 24,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:4TOpqqG69KYC",
       "preprint": false,
       "crossref": true,
@@ -80,7 +80,7 @@
       "authors": "F Liu, S Zhao, X Gu, F Ling, P Zhuang, Y Li, R Su, L Fang, L Zhou, ...",
       "venue": "Earth System Science Data 2026 (18), 2769–2798",
       "year": 2026,
-      "citations": 7,
+      "citations": 8,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:M3ejUd6NZC8C",
       "preprint": false,
       "crossref": true,
@@ -90,6 +90,22 @@
       "url": "https://doi.org/10.5194/essd-18-2769-2026",
       "topic": "inversion",
       "code": "https://github.com/liufeng2317/OpenSWI"
+    },
+    {
+      "title": "Deep reparameterization for full waveform inversion: Architecture benchmarking, robust inversion, and multiphysics extension",
+      "authors": "F Liu, YX Li, R Su, JP Huang, L Bai",
+      "venue": "Petroleum Science 23 (4), 1890-1907",
+      "year": 2026,
+      "citations": 10,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:roLk4NBRz8UC",
+      "preprint": false,
+      "crossref": true,
+      "doi": "10.1016/j.petsci.2025.12.027",
+      "journal": "Petroleum Science",
+      "date": "2026.04",
+      "url": "https://doi.org/10.1016/j.petsci.2025.12.027",
+      "topic": "inversion",
+      "code": "https://github.com/liufeng2317/ADFWI/tree/bv1.1/examples/DR-FWI"
     },
     {
       "title": "A Multi-physics Alternating Coupled Inversion Using Gravity and Full Waveform Data in Salt Dome",
@@ -151,7 +167,7 @@
       "authors": "S Zhao, F Liu, X Zhang, H Chen, T Han, J Gong, R Tao, P Xiao, L Bai, ...",
       "venue": "ICML 2026 (Oral) 306",
       "year": 2026,
-      "citations": 8,
+      "citations": 9,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:9ZlFYXVOiuMC",
       "preprint": false,
       "crossref": true,
@@ -171,22 +187,6 @@
       "journal": "arXiv",
       "date": "2025.12",
       "topic": "ai"
-    },
-    {
-      "title": "Deep reparameterization for full waveform inversion: Architecture benchmarking, robust inversion, and multiphysics extension",
-      "authors": "F Liu, YX Li, R Su, JP Huang, L Bai",
-      "venue": "Petroleum Science",
-      "year": 2025,
-      "citations": 10,
-      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:roLk4NBRz8UC",
-      "preprint": false,
-      "crossref": true,
-      "doi": "10.1016/j.petsci.2025.12.027",
-      "journal": "Petroleum Science",
-      "date": "2026.04",
-      "url": "https://doi.org/10.1016/j.petsci.2025.12.027",
-      "topic": "inversion",
-      "code": "https://github.com/liufeng2317/ADFWI/tree/bv1.1/examples/DR-FWI"
     },
     {
       "title": "Probing scientific general intelligence of llms with scientist-aligned workflows",
@@ -374,5 +374,5 @@
       "text": "[Spatial-Temporal-Spectral Unified Modeling for Remote Sensing Dense Prediction](https://doi.org/10.1109/tgrs.2026.3735430) was published in *IEEE Transactions on Geoscience and Remote Sensing*."
     }
   ],
-  "updated": "2026-12-08"
+  "updated": "2026-12-17"
 }
