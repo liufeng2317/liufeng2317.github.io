@@ -1,7 +1,7 @@
 {
   "profile": "https://scholar.google.com/citations?user=wxjA8poAAAAJ",
   "stats": {
-    "citations": 256,
+    "citations": 257,
     "h_index": 9,
     "i10_index": 9
   },
@@ -65,7 +65,7 @@
       "authors": "W Xinghao, F Liu, R Su, Z Wang, L Fang, L Zhou, L Bai, W Ouyang",
       "venue": "Geophysical Research Letters 53 (8), e2025GL118505",
       "year": 2026,
-      "citations": 24,
+      "citations": 25,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=wxjA8poAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=wxjA8poAAAAJ:4TOpqqG69KYC",
       "preprint": false,
       "crossref": true,
@@ -374,5 +374,5 @@
       "text": "[Spatial-Temporal-Spectral Unified Modeling for Remote Sensing Dense Prediction](https://doi.org/10.1109/tgrs.2026.3735430) was published in *IEEE Transactions on Geoscience and Remote Sensing*."
     }
   ],
-  "updated": "2026-12-17"
+  "updated": "2026-12-18"
 }
